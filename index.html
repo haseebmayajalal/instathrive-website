@@ -66,7 +66,15 @@
   </head>
   <body class="bg-white text-slate-800 antialiased selection:bg-red-100 selection:text-slate-900">
     <!-- Hidden static form for Netlify Forms build-time detection (React SPA requirement) -->
-    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+    <form
+      name="contact"
+      method="POST"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="hidden" name="form-name" value="contact" />
+      <input type="text" name="bot-field" />
       <input type="text" name="name" />
       <input type="email" name="email" />
       <select name="service">
