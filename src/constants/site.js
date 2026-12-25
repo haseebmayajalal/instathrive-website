@@ -9,8 +9,8 @@ export const SITE_CONFIG = {
   phone: '(905) 555-0194',
   links: {
     clientPortal: 'https://portal.placeholder-link.com',
-    booking: 'https://bookings.cloud.microsoft/owa/calendar/InstaThrive@instathrive.ca/bookings/',
-    calendly: 'https://bookings.cloud.microsoft/owa/calendar/InstaThrive@instathrive.ca/bookings/',
+    booking: 'https://bookings.cloud.microsoft/owa/calendar/InstaThriveAccounting1@instathrive.ca/bookings/',
+    calendly: 'https://bookings.cloud.microsoft/owa/calendar/InstaThriveAccounting1@instathrive.ca/bookings/',
   },
 };
 
