@@ -74,7 +74,7 @@ export default function ChatWidget({ onOpenBooking }) {
   };
 
   return (
-    <div className="no-print fixed bottom-4 right-4 z-[65] sm:bottom-6 sm:right-6">
+    <div className="no-print fixed bottom-[68px] right-4 z-[65] sm:bottom-[72px] sm:right-6">
       {/* Expanded Chat Panel */}
       {isOpen && (
         <div
