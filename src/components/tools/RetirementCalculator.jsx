@@ -10,6 +10,7 @@ import {
   Legend,
 } from 'recharts';
 import { TrendingUp, Wallet, Percent, Info, Calendar } from 'lucide-react';
+import AnimatedNumber from './AnimatedNumber';
 
 const formatCurrency = (val) =>
   new Intl.NumberFormat('en-CA', {
@@ -199,7 +200,10 @@ export default function RetirementCalculator({ onOpenCalendly }) {
                 Portfolio at Age {safeRetirementAge}
               </div>
               <p className="mt-1.5 font-display text-2xl font-extrabold tabular-nums text-white">
-                {formatCurrency(projection.finalTotal)}
+                <AnimatedNumber
+                  value={projection.finalTotal}
+                  format={formatCurrency}
+                />
               </p>
             </div>
 
@@ -209,7 +213,10 @@ export default function RetirementCalculator({ onOpenCalendly }) {
                 Total Contributions
               </div>
               <p className="mt-1.5 font-display text-2xl font-extrabold tabular-nums text-navy">
-                {formatCurrency(projection.finalContributions)}
+                <AnimatedNumber
+                  value={projection.finalContributions}
+                  format={formatCurrency}
+                />
               </p>
             </div>
 
@@ -219,7 +226,10 @@ export default function RetirementCalculator({ onOpenCalendly }) {
                 Income on Income
               </div>
               <p className="mt-1.5 font-display text-2xl font-extrabold tabular-nums text-brand-emeraldDark">
-                {formatCurrency(projection.finalGrowth)}
+                <AnimatedNumber
+                  value={projection.finalGrowth}
+                  format={formatCurrency}
+                />
               </p>
               <p className="mt-0.5 text-[11px] font-semibold text-brand-emerald">
                 {projection.growthPct}% from compounding

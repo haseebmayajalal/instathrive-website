@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -49,6 +49,24 @@ export default function ServicesPage({
   onSelectContactService,
 }) {
   const [activePillar, setActivePillar] = useState(SERVICE_PILLARS[0].id);
+  const pillRefs = useRef({});
+  const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, ready: false });
+
+  const updatePill = useCallback(() => {
+    const el = pillRefs.current[activePillar];
+    if (!el) return;
+    setPillStyle({
+      left: el.offsetLeft,
+      width: el.offsetWidth,
+      ready: true,
+    });
+  }, [activePillar]);
+
+  useEffect(() => {
+    updatePill();
+    window.addEventListener('resize', updatePill);
+    return () => window.removeEventListener('resize', updatePill);
+  }, [updatePill]);
 
   useEffect(() => {
     const sections = SERVICE_PILLARS.map((p) => document.getElementById(p.id)).filter(Boolean);
@@ -141,25 +159,38 @@ export default function ServicesPage({
         </div>
       </section>
 
-      {/* Sticky 4-Pillar Jump Bar */}
-      <div className="sticky top-20 z-30 border-b border-slate-200 bg-white/95 shadow-subtle backdrop-blur-md">
+      {/* Sticky 4-Pillar Jump Bar with Smooth Sliding Pill */}
+      <div className="sticky top-20 z-30 border-b border-hairline bg-white/95 shadow-subtle backdrop-blur-md">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div
             role="navigation"
             aria-label="Service Pillars"
-            className="flex items-center gap-2 overflow-x-auto py-3 no-scrollbar"
+            className="no-scrollbar relative flex items-center gap-2 overflow-x-auto py-3"
           >
+            {pillStyle.ready && (
+              <span
+                aria-hidden="true"
+                style={{
+                  transform: `translateX(${pillStyle.left}px)`,
+                  width: `${pillStyle.width}px`,
+                }}
+                className="pointer-events-none absolute left-0 top-3 bottom-3 rounded-full bg-ink shadow-sm transition-[transform,width] duration-300 ease-out"
+              />
+            )}
             {SERVICE_PILLARS.map((pillar) => {
               const active = activePillar === pillar.id;
               return (
                 <button
                   key={pillar.id}
+                  ref={(el) => {
+                    pillRefs.current[pillar.id] = el;
+                  }}
                   type="button"
                   onClick={() => jumpToPillar(pillar.id)}
-                  className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
+                  className={`relative z-10 shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
                     active
-                      ? 'bg-navy text-white shadow-sm'
-                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white hover:text-navy'
+                      ? 'text-white'
+                      : 'text-slate-600 hover:text-ink'
                   }`}
                 >
                   {pillar.shortLabel}

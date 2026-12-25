@@ -10,6 +10,7 @@ import {
   Legend,
 } from 'recharts';
 import { TrendingDown, CalendarClock, PiggyBank, Calendar } from 'lucide-react';
+import AnimatedNumber from './AnimatedNumber';
 
 const formatCurrency = (val) =>
   new Intl.NumberFormat('en-CA', {
@@ -323,7 +324,10 @@ export default function MortgageCalculator({ onOpenCalendly }) {
                 Total Interest Saved
               </div>
               <p className="mt-1.5 font-display text-2xl font-extrabold tabular-nums text-brand-emeraldDark">
-                {formatCurrency(results.interestSaved)}
+                <AnimatedNumber
+                  value={results.interestSaved}
+                  format={formatCurrency}
+                />
               </p>
             </div>
 

@@ -6,6 +6,7 @@ import {
   HeartHandshake,
   ShieldCheck,
 } from 'lucide-react';
+import AnimatedNumber from './AnimatedNumber';
 
 const SERVICE_TYPES = [
   { id: 't1', label: 'Personal T1', subtitle: 'Annual return' },
@@ -372,7 +373,7 @@ export default function FeeEstimator({ onOpenCalendly, presetService = null }) {
 
             <div className="mt-5 flex items-baseline gap-2">
               <span className="font-display text-4xl font-extrabold tabular-nums tracking-tight text-white sm:text-5xl">
-                ${estimate.total.toLocaleString('en-CA')}
+                $<AnimatedNumber value={estimate.total} />
               </span>
               <span className="text-sm font-medium text-slate-300">
                 {estimate.cadence} <span className="text-slate-400">+ HST</span>

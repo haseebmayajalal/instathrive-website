@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import {
   Calculator,
   ClipboardCheck,
@@ -51,12 +51,30 @@ export default function ToolsHub({
   standalone = false,
 }) {
   const [activeTab, setActiveTab] = useState('estimator');
+  const tabRefs = useRef({});
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
 
   useEffect(() => {
     if (externalTab && TABS.some((t) => t.id === externalTab)) {
       setActiveTab(externalTab);
     }
   }, [externalTab]);
+
+  const updateIndicator = useCallback(() => {
+    const activeEl = tabRefs.current[activeTab];
+    if (!activeEl) return;
+    setIndicator({
+      left: activeEl.offsetLeft,
+      width: activeEl.offsetWidth,
+      ready: true,
+    });
+  }, [activeTab]);
+
+  useEffect(() => {
+    updateIndicator();
+    window.addEventListener('resize', updateIndicator);
+    return () => window.removeEventListener('resize', updateIndicator);
+  }, [updateIndicator]);
 
   const handleTabKeyDown = (e, idx) => {
     if (e.key === 'ArrowRight') {
@@ -104,18 +122,31 @@ export default function ToolsHub({
             standalone ? '' : 'mt-10'
           } overflow-hidden rounded-xl border border-hairline bg-white shadow-card`}
         >
-          {/* Tab Selector Bar */}
+          {/* Tab Selector Bar with Smooth Desktop Sliding Indicator */}
           <div
             role="tablist"
             aria-label="Free Canadian Financial Tools"
-            className="grid grid-cols-2 border-b border-hairline bg-paper-alt/65 lg:grid-cols-4"
+            className="relative grid grid-cols-2 border-b border-hairline bg-paper-alt/65 lg:grid-cols-4"
           >
+            {indicator.ready && (
+              <span
+                aria-hidden="true"
+                style={{
+                  transform: `translateX(${indicator.left}px)`,
+                  width: `${indicator.width}px`,
+                }}
+                className="pointer-events-none absolute bottom-0 left-0 top-0 hidden border-b-2 border-brand-red bg-white shadow-sm transition-[transform,width] duration-300 ease-out lg:block"
+              />
+            )}
             {TABS.map((tab, idx) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
+                  ref={(el) => {
+                    tabRefs.current[tab.id] = el;
+                  }}
                   id={`tool-tab-${tab.id}`}
                   role="tab"
                   type="button"
@@ -126,10 +157,10 @@ export default function ToolsHub({
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   onMouseEnter={() => tab.prefetch?.()}
                   onFocus={() => tab.prefetch?.()}
-                  className={`relative flex items-center justify-center gap-2 border-b-2 px-3 py-4 text-xs font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-red sm:px-4 sm:text-sm ${
+                  className={`relative z-10 flex items-center justify-center gap-2 border-b-2 px-3 py-4 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-red sm:px-4 sm:text-sm lg:border-b-0 ${
                     isActive
-                      ? 'border-brand-red bg-white text-navy'
-                      : 'border-transparent text-slate-600 hover:bg-white/60 hover:text-navy'
+                      ? 'border-brand-red bg-white text-ink lg:bg-transparent'
+                      : 'border-transparent text-slate-600 hover:bg-white/50 hover:text-ink lg:hover:bg-transparent'
                   }`}
                 >
                   <Icon
