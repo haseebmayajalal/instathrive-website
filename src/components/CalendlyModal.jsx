@@ -77,8 +77,8 @@ export default function CalendlyModal({ isOpen, onClose, contextNote = '' }) {
           </button>
         </div>
 
-        {/* Embedded Calendly Container */}
-        <div className="relative h-[540px] max-h-[68vh] w-full bg-white">
+        {/* Embedded Microsoft Bookings Container */}
+        <div className="relative h-[600px] max-h-[72vh] w-full bg-white">
           {!iframeLoaded && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/95 px-6 text-center">
               <Loader2
@@ -89,16 +89,17 @@ export default function CalendlyModal({ isOpen, onClose, contextNote = '' }) {
                 Loading available consultation times...
               </p>
               <p className="mt-1 text-xs text-slate-500">
-                Connecting to our Calendly booking scheduler
+                Connecting to our Microsoft Bookings scheduler
               </p>
             </div>
           )}
 
           <iframe
             title={`Schedule a discovery call with ${SITE_CONFIG.firmName}`}
-            src={`${SITE_CONFIG.links.calendly}?hide_gdpr_banner=1`}
+            src={SITE_CONFIG.links.booking}
             onLoad={() => setIframeLoaded(true)}
             className="h-full w-full border-0"
+            scrolling="yes"
             loading="eager"
           />
         </div>
@@ -110,7 +111,7 @@ export default function CalendlyModal({ isOpen, onClose, contextNote = '' }) {
             100% Canadian team · Fixed-fee quote provided after your call
           </span>
           <a
-            href={SITE_CONFIG.links.calendly}
+            href={SITE_CONFIG.links.booking}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-semibold text-navy transition-colors hover:text-brand-red"

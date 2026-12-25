@@ -5,11 +5,12 @@ export const SITE_CONFIG = {
   location: 'Brampton, ON',
   serviceAreaText:
     'Proudly serving individuals and small businesses in Brampton, Mississauga, Toronto, Vaughan, Oakville, Burlington, Markham, the Greater Toronto Area (GTA), and remotely across Ontario.',
-  email: 'hello@instathrive.ca',
+  email: 'info@instathrive.ca',
   phone: '(905) 555-0194',
   links: {
     clientPortal: 'https://portal.placeholder-link.com',
-    calendly: 'https://calendly.com/placeholder-link',
+    booking: 'https://bookings.cloud.microsoft/owa/calendar/InstaThrive@instathrive.ca/bookings/',
+    calendly: 'https://bookings.cloud.microsoft/owa/calendar/InstaThrive@instathrive.ca/bookings/',
   },
 };
 
