@@ -29,7 +29,7 @@ export default function BlogPreview({ onNavigate }) {
           </button>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {BLOG_POSTS.map((post) => (
             <article
               key={post.slug}

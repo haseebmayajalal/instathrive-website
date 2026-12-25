@@ -237,4 +237,131 @@ export const BLOG_POSTS = [
     ctaText:
       'Ready to make an effortless switch? Book your Free 15-Min Discovery Call and let InstaThrive handle the handover from start to finish.',
   },
+  {
+    id: 'first-time-tax-filers-guide-ontario',
+    slug: 'first-time-tax-filers-guide-ontario',
+    title:
+      "First-Time Tax Filer's Guide in Ontario (Students, Young Adults & Newcomers)",
+    category: 'Personal Tax',
+    readTime: '5 min read',
+    publishedLabel: 'First-Time Guide',
+    excerpt:
+      'Never filed Canadian taxes before? Learn why filing unlocks valuable credits even on low or $0 income, which slips to gather, and how fast refunds arrive.',
+    metaDescription:
+      "First-time Canadian tax filer in Ontario? Learn what slips you need, credits you can claim (even on $0 income), and how $0 profit student filing works.",
+    sections: [
+      {
+        heading: 'Why Filing Matters—Even With Low or $0 Income',
+        paragraphs: [
+          'If you are a post-secondary student, young adult starting your first job, or newcomer who recently arrived in Brampton or the GTA, filing your very first Canadian T1 tax return can feel intimidating. Many first-time filers assume that if they earned little or no income, there is no reason to file.',
+          'In Canada, the opposite is true. Filing a return is how the CRA determines your eligibility for government credits, tax-free quarterly payments, and valuable carryforwards that reduce your taxes in future years:',
+        ],
+        bullets: [
+          'GST/HST Credit: Tax-free quarterly payments from the federal government for eligible low- and modest-income individuals aged 19 and older.',
+          'Ontario Trillium Benefit (OTB): Monthly payments that help Ontario residents offset energy costs, sales tax, and rent or property tax.',
+          'Tuition Carryforwards (Form T2202): Reporting university or college tuition now lets you bank unused credits to lower your tax bill once you start earning a full-time salary.',
+          'RRSP Contribution Room: Reporting earned income starts building your lifetime Canadian RRSP room right away.',
+        ],
+      },
+      {
+        heading: 'Exactly What to Gather Before You File',
+        paragraphs: [
+          'You do not need to memorize tax codes to get organized. For most first-time Ontario filers, gathering just a handful of documents covers everything:',
+        ],
+        bullets: [
+          'Your Social Insurance Number (SIN), government photo ID, and current Ontario address.',
+          'T4 slips from any part-time, co-op, or full-time employers (usually issued by the end of February).',
+          'Form T2202 (Tuition and Enrolment Certificate) from your college or university portal, plus any T4A slips for scholarships or RESP withdrawals.',
+          'Rent receipts or Ontario property tax totals from the year (used to calculate the Ontario Trillium Benefit).',
+          'For newcomers to Canada: your exact date of entry into Canada and an estimate of any foreign income earned earlier that same year before arriving.',
+        ],
+      },
+      {
+        heading: 'What Happens Step by Step After You Upload',
+        paragraphs: [
+          'We keep your first tax filing calm and transparent from start to finish:',
+        ],
+        bullets: [
+          'Step 1 — 2-Click Secure Upload: Snap photos or upload PDFs through our encrypted, passwordless portal—no mailing paper forms or emailing your SIN.',
+          'Step 2 — Plain-English Review: We prepare your return, check every federal and Ontario credit you qualify for, and walk you through your refund or carryforwards before anything is sent.',
+          'Step 3 — Fast CRA EFILE: Once you e-sign digitally, we EFILE directly with the CRA. Most electronic filers with CRA direct deposit receive refunds in roughly 8 to 14 business days.',
+        ],
+      },
+      {
+        heading: '$0 Profit Community Filing for Qualifying Students',
+        paragraphs: [
+          'We started InstaThrive believing students and seniors on fixed incomes should keep every dollar they are entitled to. If you are a student earning under $25,000 per year (or a senior earning under $20,000), we prepare and EFILE your personal T1 return at $0 profit—covering only basic software and secure portal administration.',
+        ],
+      },
+      {
+        heading: 'Educational Disclaimer',
+        paragraphs: [
+          'This guide is for general educational purposes only and does not constitute personalized tax advice. Credit eligibility, newcomer rules, and CRA deadlines vary by individual circumstances.',
+        ],
+      },
+    ],
+    ctaText:
+      'Filing for the first time in Ontario? Use our interactive Tax Document Checklist or book a Free 15-Min Discovery Call to get started stress-free.',
+  },
+  {
+    id: 'new-ontario-business-bookkeeping-hst-guide',
+    slug: 'new-ontario-business-bookkeeping-hst-guide',
+    title:
+      'New Ontario Business Bookkeeping & HST Starter Guide (Your First 90 Days)',
+    category: 'Small Business',
+    readTime: '5 min read',
+    publishedLabel: 'Startup Guide',
+    excerpt:
+      'Starting a new business or side hustle in Ontario? Understand the $30,000 GST/HST rule, Sole Prop vs. Incorporation basics, and how to set up clean books from Day 1.',
+    metaDescription:
+      'Starting a business in Ontario? Learn the $30,000 GST/HST rule, sole proprietor vs. corporation basics, and a first-90-days cloud bookkeeping checklist.',
+    sections: [
+      {
+        heading: 'Build Clean Financial Habits in Your First 90 Days',
+        paragraphs: [
+          'Launching a business or freelance practice in Brampton, Mississauga, Toronto, or anywhere in Ontario is exciting—and the accounting side does not have to slow you down. Getting three core decisions right in your first 90 days saves thousands of dollars in cleanup fees and CRA penalties down the road.',
+        ],
+      },
+      {
+        heading: '1. Sole Proprietorship vs. Incorporation: When Does Incorporating Make Sense?',
+        paragraphs: [
+          'Many new founders wonder whether they need to incorporate on Day 1. In most cases, a sole proprietorship is simpler and cheaper to start while you validate your business—profits are reported on Form T2125 inside your personal T1 return.',
+          'Incorporating an Ontario or federal corporation starts making strong tax sense when your business consistently earns more profit than you personally need to spend each year (allowing you to leave extra profit inside the corporation at the lower Canadian small business tax rate), or when you want liability separation and flexibility between salary and dividends.',
+        ],
+      },
+      {
+        heading: '2. Understanding the $30,000 Canadian GST/HST Rule',
+        paragraphs: [
+          'One of the biggest surprises for new Ontario entrepreneurs is HST (13% in Ontario). Under CRA rules, you are considered a "small supplier" until your taxable business revenue crosses $30,000 over four consecutive calendar quarters (not just one calendar year) or in a single quarter.',
+          'Once you pass $30,000, registering for a GST/HST account and charging 13% HST to Ontario clients is mandatory. Even if you are still under $30,000, registering voluntarily can sometimes make sense if you have significant startup expenses and want to claim Input Tax Credits (ITCs) back from the CRA—especially when your customers are other HST-registered businesses.',
+        ],
+      },
+      {
+        heading: '3. Your First-90-Days Bookkeeping Setup Checklist',
+        paragraphs: [
+          'You do not need complicated spreadsheets to keep CRA-ready books. Put these four simple foundations in place immediately:',
+        ],
+        bullets: [
+          'Open a dedicated business bank account and credit card: Never mix groceries and personal bills with business revenue and expenses.',
+          'Connect cloud software early: Link your business bank feed to QuickBooks Online (QBO) or Xero, and pair it with Dext so you can snap photos of every receipt before thermal ink fades.',
+          'Track legitimate deductions from Day 1: Keep clean records for software subscriptions, advertising, professional fees, business-use-of-home totals, and a vehicle mileage log if you drive for client work.',
+          'Set aside a tax & HST buffer: Automatically transfer collected HST plus roughly 20% to 30% of net profit into a separate business savings account so CRA remittances never catch you short.',
+        ],
+      },
+      {
+        heading: 'Start Clean, Stay Stress-Free',
+        paragraphs: [
+          'Clean monthly bookkeeping costs a fraction of year-end rescue work—and gives you real-time visibility into your margins from your very first quarter. Whether you are just registering a business name or incorporating your first Ontario company, InstaThrive can set up your cloud books and CRA accounts cleanly from the start.',
+        ],
+      },
+      {
+        heading: 'Educational Disclaimer',
+        paragraphs: [
+          'This article provides general Canadian business and tax education and is not personalized legal or tax advice. Always review your specific revenue projections and structure with a qualified Canadian accountant.',
+        ],
+      },
+    ],
+    ctaText:
+      'Launching a new Ontario business? Estimate your monthly bookkeeping package in our Free Tools Hub or book a Free 15-Min Discovery Call.',
+  },
 ];

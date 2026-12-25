@@ -7,6 +7,7 @@ import Services from './components/Services';
 import Comparison from './components/Comparison';
 import Pricing from './components/Pricing';
 import ToolsPreview from './components/ToolsPreview';
+import CraDeadlinesStrip from './components/CraDeadlinesStrip';
 import Switching from './components/Switching';
 import BlogPreview from './components/BlogPreview';
 import About from './components/About';
@@ -200,6 +201,13 @@ export default function App() {
               <ToolsPreview
                 onLaunchTool={handleLaunchTool}
                 onNavigate={handleNavigate}
+              />
+            </Reveal>
+            <Reveal>
+              <CraDeadlinesStrip
+                onNavigate={handleNavigate}
+                onLaunchTool={handleLaunchTool}
+                onOpenCalendly={handleOpenCalendly}
               />
             </Reveal>
             <Reveal>
