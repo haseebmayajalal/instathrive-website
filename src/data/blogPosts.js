@@ -41,7 +41,7 @@ export const BLOG_POSTS = [
         heading: 'Giving Back Through $0 Profit Community Tax Filing',
         paragraphs: [
           'A modern accounting firm should strengthen the community it serves—not price out the people who need support most. Too many students and seniors either skip filing or lose a meaningful share of their refund to steep tax-prep fees.',
-          'That is why InstaThrive offers $0 profit tax filing for qualifying students earning under $25,000 and seniors earning under $20,000. Filing an accurate T1 return unlocks vital Canadian credits and benefits—from the GST/HST credit and Ontario Trillium Benefit to tuition carryforwards—and we believe keeping every dollar you are entitled to should be accessible to everyone.',
+          'That is why InstaThrive offers $0 profit ($35 flat at-cost) tax filing for qualifying students earning under $25,000 and seniors earning under $20,000. Filing an accurate T1 return unlocks vital Canadian credits and benefits—from the GST/HST credit and Ontario Trillium Benefit to tuition carryforwards—and we believe keeping every dollar you are entitled to should be accessible to everyone.',
         ],
       },
       {
@@ -290,7 +290,7 @@ export const BLOG_POSTS = [
       {
         heading: '$0 Profit Community Filing for Qualifying Students',
         paragraphs: [
-          'We started InstaThrive believing students and seniors on fixed incomes should keep every dollar they are entitled to. If you are a student earning under $25,000 per year (or a senior earning under $20,000), we prepare and EFILE your personal T1 return at $0 profit—covering only basic software and secure portal administration.',
+          'We started InstaThrive believing students and seniors on fixed incomes should keep every dollar they are entitled to. If you are a student earning under $25,000 per year (or a senior earning under $20,000), we prepare and EFILE your personal T1 return for a flat $35 at-cost fee ($0 firm profit)—covering only basic software and secure portal administration.',
         ],
       },
       {

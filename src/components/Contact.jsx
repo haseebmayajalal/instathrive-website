@@ -150,27 +150,27 @@ export default function Contact({ selectedService, onOpenCalendly }) {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Contact Info & Exact Required Security Notice */}
           <div className="lg:col-span-5">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-red">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
               Contact Us
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               Let&apos;s get your books &amp; taxes handled.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
               Send a quick message for a custom quote, community filing inquiry,
-              or general question—or book a free 15-minute discovery call right
+              or general question, or book a free 15-minute discovery call right
               away.
             </p>
 
             {/* Required Document Security Notice */}
-            <div className="mt-7 rounded-2xl border border-amber-200/90 bg-amber-50/85 p-5">
+            <div className="mt-7 rounded-xl border border-amber-200/90 bg-amber-50/80 p-5">
               <div className="flex items-start gap-3">
                 <ShieldAlert
                   className="mt-0.5 h-5 w-5 shrink-0 text-amber-700"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-display text-sm font-bold text-navy">
+                  <p className="font-sans text-sm font-bold text-ink">
                     Document Security Notice
                   </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
@@ -182,7 +182,7 @@ export default function Contact({ selectedService, onOpenCalendly }) {
                     href={SITE_CONFIG.links.clientPortal}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-navy underline decoration-brand-emerald decoration-2 underline-offset-4 transition-colors hover:text-brand-emerald"
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline decoration-brand-emerald decoration-2 underline-offset-4 transition-colors hover:text-brand-emerald"
                   >
                     <Lock
                       className="h-3.5 w-3.5 text-brand-emerald"
@@ -195,17 +195,17 @@ export default function Contact({ selectedService, onOpenCalendly }) {
             </div>
 
             {/* Direct Contact Details */}
-            <dl className="mt-8 space-y-4 border-t border-slate-200 pt-7 text-sm">
+            <dl className="mt-8 space-y-4 border-t border-hairline pt-7 text-sm">
               <div className="flex items-center gap-3.5">
-                <dt className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-navy shadow-sm ring-1 ring-slate-200">
-                  <Mail className="h-4 w-4 text-brand-red" aria-hidden="true" />
+                <dt className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-hairline bg-paper text-ink">
+                  <Mail className="h-4 w-4 text-ink-muted" aria-hidden="true" />
                   <span className="sr-only">Email</span>
                 </dt>
                 <dd>
                   <p className="text-xs font-medium text-slate-500">Email</p>
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="font-semibold text-navy hover:text-brand-red"
+                    className="font-semibold text-ink hover:text-brand-red"
                   >
                     {SITE_CONFIG.email}
                   </a>
@@ -213,15 +213,15 @@ export default function Contact({ selectedService, onOpenCalendly }) {
               </div>
 
               <div className="flex items-center gap-3.5">
-                <dt className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-navy shadow-sm ring-1 ring-slate-200">
-                  <Phone className="h-4 w-4 text-brand-red" aria-hidden="true" />
+                <dt className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-hairline bg-paper text-ink">
+                  <Phone className="h-4 w-4 text-ink-muted" aria-hidden="true" />
                   <span className="sr-only">Phone</span>
                 </dt>
                 <dd>
                   <p className="text-xs font-medium text-slate-500">Phone</p>
                   <a
                     href={SITE_CONFIG.phoneHref}
-                    className="font-semibold text-navy hover:text-brand-red"
+                    className="font-semibold text-ink hover:text-brand-red"
                   >
                     {SITE_CONFIG.phone}
                   </a>
@@ -229,13 +229,13 @@ export default function Contact({ selectedService, onOpenCalendly }) {
               </div>
 
               <div className="flex items-center gap-3.5">
-                <dt className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-navy shadow-sm ring-1 ring-slate-200">
-                  <MapPin className="h-4 w-4 text-brand-red" aria-hidden="true" />
+                <dt className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-hairline bg-paper text-ink">
+                  <MapPin className="h-4 w-4 text-ink-muted" aria-hidden="true" />
                   <span className="sr-only">Location</span>
                 </dt>
                 <dd>
                   <p className="text-xs font-medium text-slate-500">Location</p>
-                  <p className="font-semibold text-navy">
+                  <p className="font-semibold text-ink">
                     {SITE_CONFIG.location} · GTA &amp; Remote Across Ontario
                   </p>
                 </dd>

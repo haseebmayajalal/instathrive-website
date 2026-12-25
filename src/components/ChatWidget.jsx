@@ -165,10 +165,12 @@ export default function ChatWidget({ onOpenBooking }) {
           {/* Header */}
           <div className="flex items-center justify-between gap-3 bg-ink px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-              </span>
+              {crispEnabled && (
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                </span>
+              )}
               <div>
                 <p className="font-display text-base font-semibold text-white">
                   Ask {SITE_CONFIG.firmName}
@@ -176,7 +178,7 @@ export default function ChatWidget({ onOpenBooking }) {
                 <p className="text-[11px] text-slate-300">
                   {crispEnabled
                     ? 'Live Canadian accounting team · Instant chat'
-                    : 'Direct Canadian accounting team · Fast replies'}
+                    : 'Direct Canadian team · Replies within 1 business day'}
                 </p>
               </div>
             </div>

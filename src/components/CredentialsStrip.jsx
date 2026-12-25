@@ -1,24 +1,25 @@
 import React from 'react';
-import { Award, Cloud, Layers, FileScan, ShieldCheck } from 'lucide-react';
+import { ShieldCheck, Cloud, Layers, FileScan, MapPin } from 'lucide-react';
 
+// Note: Add CPA Ontario badge here once CPA Ontario firm pre-approval is finalized.
 const CREDENTIALS = [
-  { name: 'CPA Ontario', subtitle: 'Professional Standards', icon: Award },
-  { name: 'QuickBooks Online', subtitle: 'Cloud Accounting', icon: Cloud },
-  { name: 'Xero', subtitle: 'Cloud Accounting', icon: Layers },
-  { name: 'Dext', subtitle: 'Receipt Capture', icon: FileScan },
-  { name: 'CRA EFILE', subtitle: 'Authorized Filing', icon: ShieldCheck },
+  { name: '100% Canadian Practice', icon: MapPin },
+  { name: 'QuickBooks Online', icon: Cloud },
+  { name: 'Xero', icon: Layers },
+  { name: 'Dext', icon: FileScan },
+  { name: 'CRA EFILE Ready', icon: ShieldCheck },
 ];
 
 export default function CredentialsStrip() {
   return (
     <section
-      aria-label="Credentials and Accounting Tech Stack"
+      aria-label="Practice Standards and Cloud Tech Stack"
       className="border-b border-hairline bg-white py-5"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between">
           <p className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-            Tools &amp; Standards We Work With
+            Canadian Cloud Stack
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             {CREDENTIALS.map((badge) => {

@@ -16,7 +16,7 @@ export default function Footer({ onOpenLegal, onOpenCalendly, onNavigate }) {
   };
 
   return (
-    <footer className="border-t border-slate-800 bg-navy text-slate-300">
+    <footer className="border-t border-white/10 bg-ink text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}

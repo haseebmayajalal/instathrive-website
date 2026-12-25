@@ -104,8 +104,8 @@ export default function CraDeadlinesStrip({
               <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
                 Even with low or $0 income, filing unlocks the GST/HST credit,
                 Ontario Trillium Benefit, and tuition carryforwards (T2202).
-                Students earning under $25,000 qualify for our $0 profit
-                community filing.
+                Students earning under $25,000 qualify for our $0 profit ($35
+                at-cost) community filing.
               </p>
             </div>
 

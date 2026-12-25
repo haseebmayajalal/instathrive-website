@@ -393,13 +393,14 @@ export default function ServicesPage({
                     Brampton &amp; GTA Community Initiative
                   </p>
                   <h2 className="mt-1 font-display text-xl font-bold text-navy sm:text-2xl">
-                    $0 Profit Tax Filing for Qualifying Students &amp; Seniors
+                    $0 Profit ($35 At-Cost) Community Tax Filing
                   </h2>
                   <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700">
                     Full-time students earning under <strong>$25,000</strong> and
                     seniors (65+) earning under <strong>$20,000</strong> receive
-                    at-cost ($0 profit) personal T1 preparation so you keep every
-                    credit and benefit you&apos;ve earned.
+                    personal T1 preparation for a flat <strong>$35 at-cost fee</strong>{' '}
+                    ($0 firm profit) so you keep every credit and benefit
+                    you&apos;ve earned.
                   </p>
                 </div>
               </div>

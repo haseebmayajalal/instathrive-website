@@ -4,9 +4,9 @@ import { SITE_CONFIG } from '../constants/site';
 
 const FAQ_ITEMS = [
   {
-    question: 'How does the $0 profit filing work for students and seniors?',
+    question: 'How does the $0 profit ($35 at-cost) filing work for students and seniors?',
     answer:
-      'We believe students and seniors on fixed incomes shouldn’t face steep accounting fees just to claim their credits and refunds. If you are a post-secondary student with annual income under $25,000, or a senior (65+) with annual income under $20,000, we prepare and CRA EFILE your personal T1 return at cost ($0 profit)—covering only basic software and secure portal administration.',
+      'We believe students and seniors on fixed incomes should not face steep accounting fees just to claim their credits and refunds. If you are a post-secondary student earning under $25,000, or a senior (65+) earning under $20,000, we prepare and CRA EFILE your personal T1 return for a flat $35 at-cost fee ($0 firm profit)—covering only basic tax software and encrypted portal administration.',
   },
   {
     question: 'Is my financial data kept in Canada?',
@@ -42,7 +42,7 @@ const FAQ_ITEMS = [
 ];
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState(-1);
 
   const toggleItem = (idx) => {
     setOpenIndex((prev) => (prev === idx ? -1 : idx));
@@ -55,7 +55,7 @@ export default function FAQ() {
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-red">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
             Frequently Asked Questions
           </p>
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">

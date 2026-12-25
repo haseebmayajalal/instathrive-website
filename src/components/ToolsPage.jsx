@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, Calendar, ShieldCheck } from 'lucide-react';
 import ToolsHub from './ToolsHub';
+import CraDeadlinesStrip from './CraDeadlinesStrip';
 
 export default function ToolsPage({
   onNavigate,
@@ -72,6 +73,21 @@ export default function ToolsPage({
         onOpenCalendly={onOpenBooking}
         externalTab={externalTab}
         estimatorPreset={estimatorPreset}
+      />
+
+      {/* Key Canadian CRA Deadlines & First-Time / New Business Starter Paths */}
+      <CraDeadlinesStrip
+        onNavigate={onNavigate}
+        onLaunchTool={(tabId) => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          onNavigate('/tools');
+          if (tabId) {
+            setTimeout(() => {
+              document.getElementById(`tool-tab-${tabId}`)?.click();
+            }, 60);
+          }
+        }}
+        onOpenCalendly={onOpenBooking}
       />
 
       {/* Bottom Consultation Strip */}

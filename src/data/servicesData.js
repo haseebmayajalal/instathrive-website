@@ -8,7 +8,7 @@ export const SERVICE_PILLARS = [
     title: 'Personal Tax (T1) & Family Filings',
     startingPrice: 'Starting at $125',
     priceSubtext:
-      'Standard T1 from $125 · Self-employed (T2125) / Rental (T776) from $295 · $0 profit community filing for qualifying students (<$25K) & seniors (<$20K)',
+      'Standard T1 from $125 · Self-employed (T2125) / Rental (T776) from $295 · $0 profit ($35 flat at-cost) community filing for qualifying students (<$25K) & seniors (<$20K)',
     overview:
       "Canadian personal taxes shouldn't feel like decoding a foreign language—or wondering if you left hundreds of dollars on the table. We prepare accurate, thoroughly reviewed T1 returns for individuals, families, freelancers, landlords, and investors across Brampton, the GTA, and Ontario.",
     included: [
@@ -50,7 +50,7 @@ export const SERVICE_PILLARS = [
     overview:
       "Running an incorporated business in Ontario comes with real tax advantages—provided your year-end is structured properly. We don't just plug numbers into a T2 after the year closes; we prepare clean financial statements, handle Ontario corporate compliance, and proactively plan how you pay yourself.",
     included: [
-      'Year-end financial statements (Balance Sheet & Income Statement) aligned with Canadian standards',
+      'Year-end financial statements (Balance Sheet & Income Statement) prepared for corporate tax filing',
       'Federal T2 Corporate Income Tax Return & Ontario corporate tax schedules (Schedule 500 & Small Business Deduction)',
       'Ontario Annual Return filing guidance & coordination via the Ontario Business Registry (OBR)',
       'Salary vs. dividend compensation planning tailored to your personal cash flow, CPP goals & RRSP room',
@@ -83,7 +83,7 @@ export const SERVICE_PILLARS = [
     title: 'Ongoing Cloud Bookkeeping & Canadian Payroll',
     startingPrice: 'Starting at $225 / mo',
     priceSubtext:
-      'Fixed monthly plan scaled to transaction volume (50–75+ transactions/mo), accounts & payroll headcount',
+      'Fixed monthly plan scaled to transaction volume (50–75+ transactions/mo); cloud software billed separately or at partner rates',
     overview:
       "Your books shouldn't sit untouched until tax season—and you shouldn't lose Sunday nights categorizing receipts. We run a modern, paperless bookkeeping and Canadian payroll workflow on QuickBooks Online, Xero, and Dext so your numbers stay lender-ready and CRA-ready every month.",
     included: [

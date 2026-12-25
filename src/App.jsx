@@ -3,19 +3,18 @@ import { Loader2 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import CredentialsStrip from './components/CredentialsStrip';
-import Services from './components/Services';
+import ServicesPricing from './components/ServicesPricing';
+import About from './components/About';
 import Comparison from './components/Comparison';
-import Pricing from './components/Pricing';
 import ToolsPreview from './components/ToolsPreview';
-import CraDeadlinesStrip from './components/CraDeadlinesStrip';
 import Switching from './components/Switching';
 import BlogPreview from './components/BlogPreview';
-import About from './components/About';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ChatWidget from './components/ChatWidget';
 import Reveal from './components/Reveal';
+import { BLOG_POSTS } from './data/blogPosts';
 
 const ServicesPage = lazy(() => import('./components/ServicesPage'));
 const ToolsPage = lazy(() => import('./components/ToolsPage'));
@@ -46,6 +45,39 @@ export default function App() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  // Keep document title & meta description synchronized across SPA routes
+  useEffect(() => {
+    let title =
+      'InstaThrive | File It, and Grow — Canadian Cloud Accounting in Brampton, ON';
+    let description =
+      'InstaThrive is a 100% Canadian cloud accounting firm in Brampton, Ontario offering fixed-fee bookkeeping, small business corporate tax (T2), personal tax (T1), and free Canadian financial tools.';
+
+    if (currentPath === '/services') {
+      title = 'Services & Deliverables | InstaThrive Accounting & Tax (Brampton, ON)';
+      description =
+        'Full scope, fixed starting fees, and deliverables for Personal Tax (T1), Corporate Tax (T2), Monthly Cloud Bookkeeping, Payroll, and Switching Accountants in Ontario.';
+    } else if (currentPath === '/tools') {
+      title = 'Free Canadian Tax & Financial Tools | InstaThrive';
+      description =
+        'Free ungated Canadian tools: Instant Fixed-Fee Estimator, CRA Tax Document Checklist, Semi-Annual Mortgage Paydown Calculator, Compound Growth to 65, and CRA Deadlines.';
+    } else if (currentPath === '/blog') {
+      title = 'Insights & Canadian Tax Guides | InstaThrive';
+      description =
+        'Plain-English Canadian tax, bookkeeping, HST, and small business guides for individuals and entrepreneurs across Brampton, the GTA, and Ontario.';
+    } else if (currentPath.startsWith('/blog/')) {
+      const slug = currentPath.slice('/blog/'.length);
+      const post = BLOG_POSTS.find((p) => p.slug === slug);
+      if (post) {
+        title = `${post.title} | InstaThrive`;
+        description = post.metaDescription || post.excerpt;
+      }
+    }
+
+    document.title = title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', description);
+  }, [currentPath]);
 
   const scrollToHash = useCallback((hash) => {
     if (!hash) {
@@ -116,7 +148,7 @@ export default function App() {
     : null;
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-slate-800">
+    <div className="flex min-h-screen flex-col bg-paper text-slate-800">
       <Navbar
         currentPath={currentPath}
         onNavigate={handleNavigate}
@@ -180,22 +212,18 @@ export default function App() {
             />
             <CredentialsStrip />
             <Reveal>
-              <Services
-                onSelectService={setSelectedService}
+              <ServicesPricing
                 onOpenCalendly={handleOpenCalendly}
+                onSelectService={setSelectedService}
                 onLaunchTool={handleLaunchTool}
                 onNavigate={handleNavigate}
               />
             </Reveal>
             <Reveal>
-              <Comparison />
+              <About />
             </Reveal>
             <Reveal>
-              <Pricing
-                onOpenCalendly={handleOpenCalendly}
-                onSelectService={setSelectedService}
-                onLaunchTool={handleLaunchTool}
-              />
+              <Comparison />
             </Reveal>
             <Reveal>
               <ToolsPreview
@@ -204,20 +232,10 @@ export default function App() {
               />
             </Reveal>
             <Reveal>
-              <CraDeadlinesStrip
-                onNavigate={handleNavigate}
-                onLaunchTool={handleLaunchTool}
-                onOpenCalendly={handleOpenCalendly}
-              />
-            </Reveal>
-            <Reveal>
               <Switching onOpenCalendly={handleOpenCalendly} />
             </Reveal>
             <Reveal>
               <BlogPreview onNavigate={handleNavigate} />
-            </Reveal>
-            <Reveal>
-              <About />
             </Reveal>
             <Reveal>
               <FAQ />
