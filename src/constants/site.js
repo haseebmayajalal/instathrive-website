@@ -22,7 +22,7 @@ export const SITE_CONFIG = {
 export const NAV_LINKS = [
   { label: 'Services', type: 'route', to: '/services' },
   { label: 'Pricing', type: 'anchor', href: '#pricing' },
-  { label: 'Free Tools', type: 'anchor', href: '#free-tools' },
+  { label: 'Free Tools', type: 'route', to: '/tools' },
   { label: 'Insights', type: 'route', to: '/blog' },
   { label: 'About', type: 'anchor', href: '#about' },
   { label: 'FAQ', type: 'anchor', href: '#faq' },

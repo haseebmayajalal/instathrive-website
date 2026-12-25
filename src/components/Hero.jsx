@@ -109,13 +109,14 @@ export default function Hero({ onOpenCalendly, onLaunchTool }) {
                 Book a Free Discovery Call
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
-              <a
-                href="#free-tools"
+              <button
+                type="button"
+                onClick={() => onLaunchTool?.('estimator', 't1')}
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-ink/20 bg-white px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-paper-alt/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 sm:text-base"
               >
                 <Calculator className="h-4 w-4 text-brand-emerald" aria-hidden="true" />
                 Try Our Free Tools
-              </a>
+              </button>
             </div>
 
             <p className="mt-5 text-xs leading-relaxed text-slate-600">

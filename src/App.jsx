@@ -6,7 +6,7 @@ import CredentialsStrip from './components/CredentialsStrip';
 import Services from './components/Services';
 import Comparison from './components/Comparison';
 import Pricing from './components/Pricing';
-import ToolsHub from './components/ToolsHub';
+import ToolsPreview from './components/ToolsPreview';
 import Switching from './components/Switching';
 import BlogPreview from './components/BlogPreview';
 import About from './components/About';
@@ -17,6 +17,7 @@ import ChatWidget from './components/ChatWidget';
 import Reveal from './components/Reveal';
 
 const ServicesPage = lazy(() => import('./components/ServicesPage'));
+const ToolsPage = lazy(() => import('./components/ToolsPage'));
 const BlogPage = lazy(() => import('./components/BlogPage'));
 const CalendlyModal = lazy(() => import('./components/CalendlyModal'));
 const LegalModal = lazy(() => import('./components/LegalModal'));
@@ -93,7 +94,7 @@ export default function App() {
     (tabId, preset = null) => {
       setActiveToolTab(tabId);
       if (preset) setEstimatorPreset(preset);
-      handleNavigate('/', '#free-tools');
+      handleNavigate('/tools');
     },
     [handleNavigate]
   );
@@ -107,6 +108,7 @@ export default function App() {
   );
 
   const isServicesRoute = currentPath === '/services';
+  const isToolsRoute = currentPath === '/tools';
   const isBlogRoute = currentPath === '/blog' || currentPath.startsWith('/blog/');
   const blogSlug = currentPath.startsWith('/blog/')
     ? currentPath.slice('/blog/'.length)
@@ -135,6 +137,22 @@ export default function App() {
               onOpenBooking={handleOpenCalendly}
               onLaunchTool={handleLaunchTool}
               onSelectContactService={handleSelectContactService}
+            />
+          </Suspense>
+        ) : isToolsRoute ? (
+          <Suspense
+            fallback={
+              <div className="flex min-h-[60vh] items-center justify-center gap-2 text-sm text-slate-500">
+                <Loader2 className="h-5 w-5 animate-spin text-brand-red" />
+                Loading Free Canadian Tools...
+              </div>
+            }
+          >
+            <ToolsPage
+              onNavigate={handleNavigate}
+              onOpenBooking={handleOpenCalendly}
+              externalTab={activeToolTab}
+              estimatorPreset={estimatorPreset}
             />
           </Suspense>
         ) : isBlogRoute ? (
@@ -179,10 +197,9 @@ export default function App() {
               />
             </Reveal>
             <Reveal>
-              <ToolsHub
-                onOpenCalendly={handleOpenCalendly}
-                externalTab={activeToolTab}
-                estimatorPreset={estimatorPreset}
+              <ToolsPreview
+                onLaunchTool={handleLaunchTool}
+                onNavigate={handleNavigate}
               />
             </Reveal>
             <Reveal>

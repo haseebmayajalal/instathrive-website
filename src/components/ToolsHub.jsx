@@ -48,6 +48,7 @@ export default function ToolsHub({
   onOpenCalendly,
   externalTab = null,
   estimatorPreset = null,
+  standalone = false,
 }) {
   const [activeTab, setActiveTab] = useState('estimator');
 
@@ -74,26 +75,35 @@ export default function ToolsHub({
   return (
     <section
       id="free-tools"
-      className="scroll-mt-20 border-y border-hairline bg-paper py-20 sm:py-24"
+      className={
+        standalone
+          ? 'bg-paper py-10 sm:py-12'
+          : 'scroll-mt-20 border-y border-hairline bg-paper py-20 sm:py-24'
+      }
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Editorial Left-Aligned Header */}
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-red">
-            Free Interactive Calculators &amp; Checklists
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Free Canadian tax and financial tools.
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Estimate your fixed fee, build a tailored CRA document checklist, or
-            model Canadian mortgage paydown and long-term compounding with no
-            email signup required.
-          </p>
-        </div>
+        {!standalone && (
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-red">
+              Free Interactive Calculators &amp; Checklists
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Free Canadian tax and financial tools.
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              Estimate your fixed fee, build a tailored CRA document checklist,
+              or model Canadian mortgage paydown and long-term compounding with
+              no email signup required.
+            </p>
+          </div>
+        )}
 
         {/* Tabbed Card Container */}
-        <div className="mt-10 overflow-hidden rounded-xl border border-hairline bg-white shadow-card">
+        <div
+          className={`${
+            standalone ? '' : 'mt-10'
+          } overflow-hidden rounded-xl border border-hairline bg-white shadow-card`}
+        >
           {/* Tab Selector Bar */}
           <div
             role="tablist"
