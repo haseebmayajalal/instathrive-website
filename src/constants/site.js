@@ -8,6 +8,8 @@ export const SITE_CONFIG = {
   email: 'info@instathrive.ca',
   phone: '(905) 555-0194',
   phoneHref: 'tel:+19055550194',
+  // Paste your Crisp Website ID here (from crisp.chat -> Settings -> Website Settings -> Setup) to activate live mobile chat:
+  crispWebsiteId: '',
   links: {
     clientPortal: 'https://portal.placeholder-link.com',
     booking:

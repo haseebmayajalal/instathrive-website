@@ -14,6 +14,7 @@ import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ChatWidget from './components/ChatWidget';
+import Reveal from './components/Reveal';
 
 const ServicesPage = lazy(() => import('./components/ServicesPage'));
 const BlogPage = lazy(() => import('./components/BlogPage'));
@@ -159,31 +160,49 @@ export default function App() {
               onLaunchTool={handleLaunchTool}
             />
             <CredentialsStrip />
-            <Services
-              onSelectService={setSelectedService}
-              onOpenCalendly={handleOpenCalendly}
-              onLaunchTool={handleLaunchTool}
-              onNavigate={handleNavigate}
-            />
-            <Comparison />
-            <Pricing
-              onOpenCalendly={handleOpenCalendly}
-              onSelectService={setSelectedService}
-              onLaunchTool={handleLaunchTool}
-            />
-            <ToolsHub
-              onOpenCalendly={handleOpenCalendly}
-              externalTab={activeToolTab}
-              estimatorPreset={estimatorPreset}
-            />
-            <Switching onOpenCalendly={handleOpenCalendly} />
-            <BlogPreview onNavigate={handleNavigate} />
-            <About />
-            <FAQ />
-            <Contact
-              selectedService={selectedService}
-              onOpenCalendly={handleOpenCalendly}
-            />
+            <Reveal>
+              <Services
+                onSelectService={setSelectedService}
+                onOpenCalendly={handleOpenCalendly}
+                onLaunchTool={handleLaunchTool}
+                onNavigate={handleNavigate}
+              />
+            </Reveal>
+            <Reveal>
+              <Comparison />
+            </Reveal>
+            <Reveal>
+              <Pricing
+                onOpenCalendly={handleOpenCalendly}
+                onSelectService={setSelectedService}
+                onLaunchTool={handleLaunchTool}
+              />
+            </Reveal>
+            <Reveal>
+              <ToolsHub
+                onOpenCalendly={handleOpenCalendly}
+                externalTab={activeToolTab}
+                estimatorPreset={estimatorPreset}
+              />
+            </Reveal>
+            <Reveal>
+              <Switching onOpenCalendly={handleOpenCalendly} />
+            </Reveal>
+            <Reveal>
+              <BlogPreview onNavigate={handleNavigate} />
+            </Reveal>
+            <Reveal>
+              <About />
+            </Reveal>
+            <Reveal>
+              <FAQ />
+            </Reveal>
+            <Reveal>
+              <Contact
+                selectedService={selectedService}
+                onOpenCalendly={handleOpenCalendly}
+              />
+            </Reveal>
           </>
         )}
       </main>

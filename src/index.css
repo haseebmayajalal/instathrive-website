@@ -52,6 +52,12 @@
   scrollbar-width: none;
 }
 
+/* Keep Crisp live chat panel cleanly above Netlify's bottom-right badge */
+.crisp-client .cc-1brb6,
+.crisp-client [data-full-view] {
+  bottom: 68px !important;
+}
+
 /* Range slider styling aligned with InstaThrive palette */
 input[type='range'].brand-slider {
   -webkit-appearance: none;

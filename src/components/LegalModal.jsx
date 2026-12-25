@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { SITE_CONFIG } from '../constants/site';
 
@@ -22,13 +22,23 @@ const LEGAL_COPY = {
 };
 
 export default function LegalModal({ type, onClose }) {
+  const closeRef = useRef(null);
+
   useEffect(() => {
     if (!type) return;
+    const previousFocus = document.activeElement;
+    closeRef.current?.focus();
+
     const handleKey = (e) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      if (previousFocus && typeof previousFocus.focus === 'function') {
+        previousFocus.focus();
+      }
+    };
   }, [type, onClose]);
 
   if (!type || !LEGAL_COPY[type]) return null;
@@ -54,6 +64,7 @@ export default function LegalModal({ type, onClose }) {
             {content.title}
           </h2>
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="Close modal"

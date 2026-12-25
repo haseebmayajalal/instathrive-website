@@ -6,6 +6,7 @@ import { NAV_LINKS, SITE_CONFIG } from '../constants/site';
 export default function Navbar({ currentPath = '/', onNavigate, onOpenCalendly }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeAnchor, setActiveAnchor] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,6 +15,38 @@ export default function Navbar({ currentPath = '/', onNavigate, onOpenCalendly }
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Scroll-spy for home anchors
+  useEffect(() => {
+    if (currentPath !== '/') {
+      setActiveAnchor('');
+      return;
+    }
+    const anchorIds = NAV_LINKS.filter((l) => l.type === 'anchor').map((l) =>
+      l.href.replace('#', '')
+    );
+    const elements = anchorIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    if (elements.length === 0 || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveAnchor(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: '-20% 0px -60% 0px', threshold: [0.1, 0.35] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [currentPath]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -35,10 +68,12 @@ export default function Navbar({ currentPath = '/', onNavigate, onOpenCalendly }
     }
   };
 
-  const isRouteActive = (link) => {
-    if (link.type !== 'route') return false;
-    if (link.to === '/blog') return currentPath.startsWith('/blog');
-    return currentPath === link.to;
+  const isLinkActive = (link) => {
+    if (link.type === 'route') {
+      if (link.to === '/blog') return currentPath.startsWith('/blog');
+      return currentPath === link.to;
+    }
+    return currentPath === '/' && activeAnchor === link.href;
   };
 
   return (
@@ -77,7 +112,7 @@ export default function Navbar({ currentPath = '/', onNavigate, onOpenCalendly }
           className="hidden lg:flex lg:items-center lg:gap-0.5 xl:gap-1"
         >
           {NAV_LINKS.map((link) => {
-            const active = isRouteActive(link);
+            const active = isLinkActive(link);
             const href = link.type === 'route' ? link.to : `/${link.href}`;
             return (
               <a
@@ -156,7 +191,7 @@ export default function Navbar({ currentPath = '/', onNavigate, onOpenCalendly }
         >
           <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
             {NAV_LINKS.map((link) => {
-              const active = isRouteActive(link);
+              const active = isLinkActive(link);
               const href = link.type === 'route' ? link.to : `/${link.href}`;
               return (
                 <a

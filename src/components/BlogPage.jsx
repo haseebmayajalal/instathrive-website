@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -23,11 +23,33 @@ export default function BlogPage({
   onLaunchTool,
 }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [readProgress, setReadProgress] = useState(0);
 
   const activePost = useMemo(
     () => (activeSlug ? BLOG_POSTS.find((p) => p.slug === activeSlug) : null),
     [activeSlug]
   );
+
+  useEffect(() => {
+    if (!activePost) {
+      setReadProgress(0);
+      return;
+    }
+    const handleScroll = () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) {
+        setReadProgress(0);
+        return;
+      }
+      setReadProgress(
+        Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100))
+      );
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [activePost]);
 
   const filteredPosts = useMemo(() => {
     if (selectedCategory === 'All') return BLOG_POSTS;
@@ -43,6 +65,17 @@ export default function BlogPage({
 
     return (
       <div className="bg-white">
+        {/* Reading Progress Bar */}
+        <div
+          aria-hidden="true"
+          className="fixed left-0 top-20 z-40 h-0.5 w-full bg-hairline"
+        >
+          <div
+            className="h-full bg-brand-red transition-[width] duration-100 ease-out"
+            style={{ width: `${readProgress}%` }}
+          />
+        </div>
+
         {/* Top Breadcrumb */}
         <div className="border-b border-slate-200/80 bg-slate-50/90">
           <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-3 text-xs sm:px-6 lg:px-8">
