@@ -1,111 +1,116 @@
 import React from 'react';
-import { User, MapPin, HeartHandshake, ShieldCheck, Shield } from 'lucide-react';
+import { MapPin, HeartHandshake, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { SITE_CONFIG } from '../constants/site';
 
 const FIRM_VALUES = [
   {
     icon: ShieldCheck,
     title: 'Direct Accountability',
-    detail: 'Work directly with your senior Canadian accountant—never a call centre.',
+    detail:
+      'Work directly with your senior Canadian accountant, never a call centre.',
   },
   {
     icon: MapPin,
     title: 'Brampton & GTA Focus',
-    detail: 'Serving Brampton, Mississauga, Toronto, the GTA, and all of Ontario.',
+    detail:
+      'Serving Brampton, Mississauga, Toronto, the GTA, and all of Ontario.',
   },
   {
     icon: HeartHandshake,
     title: 'Community First',
-    detail: '$0 profit tax filing for qualifying students (<$25K) and seniors (<$20K).',
+    detail:
+      '$0 profit tax filing for qualifying students (<$25K) and seniors (<$20K).',
   },
+];
+
+const COMMITMENTS = [
+  '100% Canadian preparation with zero offshore outsourcing',
+  'Direct replies within 1 business day from your dedicated advisor',
+  'Passwordless, encrypted Canadian client portal',
 ];
 
 export default function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 border-t border-slate-200/80 bg-slate-50 py-20 sm:py-24"
+      className="scroll-mt-20 border-t border-hairline bg-white py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Column: Clean Placeholder Headshot Frame */}
+          {/* Left Column: Warm Architectural Firm Card */}
           <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-sm lg:max-w-none">
-              <div
-                className="pointer-events-none absolute -bottom-3 -right-3 h-full w-full rounded-2xl border border-brand-red/20 bg-white"
-                aria-hidden="true"
-              />
+            <div className="mx-auto max-w-md overflow-hidden rounded-xl border border-hairline bg-paper p-7 shadow-subtle lg:max-w-none sm:p-8">
+              <div className="flex items-center justify-between border-b border-hairline pb-4">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-red">
+                  Founder-Led Practice
+                </span>
+                <span className="text-xs font-medium text-slate-600">
+                  {SITE_CONFIG.location}
+                </span>
+              </div>
 
-              <div
-                role="img"
-                aria-label={`Founder headshot placeholder frame for ${SITE_CONFIG.firmName}`}
-                className="relative flex aspect-[4/5] flex-col items-center justify-between overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-100 via-white to-slate-50 p-7 shadow-card"
-              >
-                <div className="flex w-full items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-navy shadow-sm ring-1 ring-slate-200">
-                    <Shield className="h-3.5 w-3.5 text-brand-red" aria-hidden="true" />
-                    {SITE_CONFIG.firmName}
-                  </span>
-                  <span className="text-xs font-medium text-slate-400">
-                    {SITE_CONFIG.location}
-                  </span>
-                </div>
+              <blockquote className="mt-6 font-display text-2xl font-medium italic leading-snug text-ink">
+                &ldquo;Accounting should give business owners and families calm,
+                honest clarity, not surprise hourly bills or weeks of silence.&rdquo;
+              </blockquote>
 
-                <div className="flex flex-col items-center text-center">
-                  <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-dashed border-slate-300 bg-white text-slate-400 shadow-sm">
-                    <User className="h-12 w-12 stroke-[1.5]" aria-hidden="true" />
-                  </div>
-                  <p className="mt-5 font-display text-sm font-bold text-navy">
-                    Founder Headshot Placeholder
-                  </p>
-                  <p className="mt-1 max-w-[220px] text-xs leading-relaxed text-slate-500">
-                    Drop in your founder portrait here (recommended 4:5 ratio,
-                    high-resolution).
-                  </p>
-                </div>
+              <ul className="mt-7 space-y-3 border-t border-hairline pt-6">
+                {COMMITMENTS.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm text-slate-700"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-brand-emerald"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-                <div className="w-full rounded-xl border border-slate-200/80 bg-white/95 px-4 py-3 text-left shadow-sm backdrop-blur-sm">
-                  <p className="font-display text-sm font-bold text-navy">
-                    Founder &amp; Principal Accountant
-                  </p>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    {SITE_CONFIG.firmName} · &ldquo;{SITE_CONFIG.slogan}&rdquo;
-                  </p>
-                </div>
+              <div className="mt-7 border-t border-hairline pt-5">
+                <p className="font-display text-lg font-semibold text-ink">
+                  Haseeb Jalal &amp; Partners
+                </p>
+                <p className="mt-0.5 text-xs text-slate-600">
+                  {SITE_CONFIG.firmName} Accounting &amp; Tax · Brampton, ON
+                </p>
               </div>
             </div>
           </div>
 
           {/* Right Column: Founder Bio */}
           <div className="lg:col-span-7">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-red">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-red">
               About {SITE_CONFIG.firmName}
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-              Direct accountability, small-business expertise, and real
-              community values.
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Direct accountability, small-business expertise, and community
+              values.
             </h2>
 
             <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-600">
               <p>
                 Based in Brampton, Ontario,{' '}
-                <strong className="font-semibold text-navy">
+                <strong className="font-semibold text-ink">
                   {SITE_CONFIG.firmName}
                 </strong>{' '}
-                was built to challenge the old-school accounting experience. Too
-                many individuals and small business owners get passed to junior
-                staff, billed by the minute for simple questions, or left
-                wondering where their sensitive tax data is actually processed.
+                was built to offer a more personal, transparent alternative to
+                traditional accounting firms. Too many individuals and small
+                business owners get passed down to junior staff, billed by the
+                minute for routine questions, or left wondering where their
+                sensitive tax records are being processed.
               </p>
               <p>
-                We do things differently: 100% Canadian delivery with zero
-                outsourcing, direct senior-level access, fair fixed-fee pricing,
-                and modern paperless tools that make tax season and monthly
-                bookkeeping effortless.
+                We keep things straightforward: 100% Canadian preparation with
+                zero outsourcing, direct senior-level access, upfront fixed-fee
+                pricing, and paperless tools that keep tax season and monthly
+                bookkeeping calm.
               </p>
               <p>
-                We also believe an accounting firm should give back to the
-                community it serves—which is why we offer{' '}
+                We also believe a local firm should look out for its neighbours.
+                That is why we offer{' '}
                 <strong className="font-semibold text-brand-emeraldDark">
                   $0 profit at-cost personal tax filing
                 </strong>{' '}
@@ -113,19 +118,16 @@ export default function About() {
               </p>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 border-t border-slate-200 pt-8 sm:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-6 border-t border-hairline pt-8 sm:grid-cols-3">
               {FIRM_VALUES.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div
-                    key={item.title}
-                    className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-subtle"
-                  >
+                  <div key={item.title}>
                     <Icon
                       className="h-5 w-5 text-brand-emerald"
                       aria-hidden="true"
                     />
-                    <h3 className="mt-3 font-display text-sm font-bold text-navy">
+                    <h3 className="mt-3 font-sans text-sm font-bold text-ink">
                       {item.title}
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-slate-600">

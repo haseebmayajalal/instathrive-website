@@ -1,0 +1,258 @@
+import React, { useState } from 'react';
+import {
+  MessageCircle,
+  X,
+  Send,
+  ShieldAlert,
+  CheckCircle2,
+  Calendar,
+  Loader2,
+} from 'lucide-react';
+import { SITE_CONFIG } from '../constants/site';
+
+const QUICK_PROMPTS = [
+  'How much is a Personal (T1) or Corporate (T2) return?',
+  'Do I qualify for $0 profit Student / Senior filing?',
+  'How do I switch from my current accountant?',
+  'I need monthly cloud bookkeeping for my business.',
+];
+
+function encodeForm(data) {
+  return Object.keys(data)
+    .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`)
+    .join('&');
+}
+
+export default function ChatWidget({ onOpenBooking }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [name, setName] = useState('');
+  const [contact, setContact] = useState('');
+  const [question, setQuestion] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+
+    if (!contact.trim() || !question.trim()) {
+      setError('Please enter your email or phone and your question.');
+      return;
+    }
+
+    setSending(true);
+    const isLocalDev =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1');
+
+    try {
+      if (!isLocalDev) {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: encodeForm({
+            'form-name': 'quick-chat',
+            name: name.trim() || 'Website Visitor',
+            contact: contact.trim(),
+            question: question.trim(),
+          }),
+        });
+        if (!res.ok) throw new Error('Failed to send');
+      }
+
+      setSent(true);
+      setQuestion('');
+    } catch {
+      setError(
+        `Could not send right now—please email ${SITE_CONFIG.email} directly.`
+      );
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <div className="no-print fixed bottom-4 right-4 z-[65] sm:bottom-6 sm:right-6">
+      {/* Expanded Chat Panel */}
+      {isOpen && (
+        <div
+          role="dialog"
+          aria-label="Ask InstaThrive a question"
+          className="mb-3 flex w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-elevated"
+        >
+          {/* Header */}
+          <div className="flex items-center justify-between gap-3 bg-navy px-4 py-3.5 text-white">
+            <div className="flex items-center gap-2.5">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+              </span>
+              <div>
+                <p className="font-display text-sm font-bold text-white">
+                  Ask {SITE_CONFIG.firmName}
+                </p>
+                <p className="text-[11px] text-slate-300">
+                  Direct Canadian accounting team · Fast replies
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              aria-label="Close chat panel"
+              className="rounded-lg p-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          {/* Body */}
+          <div className="max-h-[70vh] overflow-y-auto p-4">
+            {sent ? (
+              <div className="py-5 text-center">
+                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 text-brand-emerald">
+                  <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <p className="mt-3 font-display text-base font-bold text-navy">
+                  Question sent!
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  Our Canadian team received your message and will reply shortly
+                  to <strong className="text-navy">{contact}</strong>.
+                </p>
+                <div className="mt-5 flex flex-col gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsOpen(false);
+                      onOpenBooking?.();
+                    }}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-brand-red px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-redDark"
+                  >
+                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                    Or Book a Free 15-Min Call Now
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSent(false)}
+                    className="text-xs font-semibold text-slate-600 hover:text-navy"
+                  >
+                    Ask another question
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-3">
+                {/* Welcome Bubble */}
+                <div className="rounded-xl rounded-tl-sm bg-slate-100 px-3.5 py-2.5 text-xs leading-relaxed text-slate-700">
+                  Hi there! Have a quick question about personal taxes,
+                  corporate filings, or monthly bookkeeping? Pick a topic or
+                  type below.
+                </div>
+
+                {/* Quick Prompt Chips */}
+                <div className="flex flex-wrap gap-1.5">
+                  {QUICK_PROMPTS.map((prompt) => (
+                    <button
+                      key={prompt}
+                      type="button"
+                      onClick={() => setQuestion(prompt)}
+                      className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-left text-[11px] font-medium text-slate-700 transition-colors hover:border-brand-red/40 hover:bg-brand-redLight/60 hover:text-navy"
+                    >
+                      {prompt}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 gap-2.5 pt-1">
+                  <input
+                    type="text"
+                    name="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your name (optional)"
+                    aria-label="Your name"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-navy placeholder:text-slate-400 focus:border-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/20"
+                  />
+                  <input
+                    type="text"
+                    name="contact"
+                    required
+                    value={contact}
+                    onChange={(e) => setContact(e.target.value)}
+                    placeholder="Your email or phone for our reply *"
+                    aria-label="Your email or phone"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-navy placeholder:text-slate-400 focus:border-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/20"
+                  />
+                  <textarea
+                    name="question"
+                    rows={3}
+                    required
+                    value={question}
+                    onChange={(e) => setQuestion(e.target.value)}
+                    placeholder="Type your question here... *"
+                    aria-label="Your question"
+                    className="w-full resize-none rounded-lg border border-slate-300 px-3 py-2 text-xs text-navy placeholder:text-slate-400 focus:border-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/20"
+                  />
+                </div>
+
+                {error && (
+                  <p className="text-[11px] font-medium text-rose-600">
+                    {error}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-brand-red px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-brand-redDark disabled:opacity-70"
+                >
+                  {sending ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                      Send Quick Question
+                    </>
+                  )}
+                </button>
+
+                <p className="flex items-start gap-1.5 text-[10px] leading-relaxed text-slate-500">
+                  <ShieldAlert
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    Please do not share SINs, tax slips, or sensitive numbers in
+                    chat.
+                  </span>
+                </p>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Floating Toggle Pill */}
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-expanded={isOpen}
+        aria-label={isOpen ? 'Close Ask a Question chat' : 'Open Ask a Question chat'}
+        className="ml-auto flex items-center gap-2 rounded-full bg-navy px-4 py-3 text-sm font-semibold text-white shadow-elevated ring-2 ring-white transition-all hover:-translate-y-0.5 hover:bg-brand-red focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
+      >
+        {isOpen ? (
+          <X className="h-4 w-4" aria-hidden="true" />
+        ) : (
+          <MessageCircle className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+        )}
+        <span className="hidden sm:inline">Ask a Question</span>
+      </button>
+    </div>
+  );
+}

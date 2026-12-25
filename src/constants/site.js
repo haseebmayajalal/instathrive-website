@@ -7,18 +7,21 @@ export const SITE_CONFIG = {
     'Proudly serving individuals and small businesses in Brampton, Mississauga, Toronto, Vaughan, Oakville, Burlington, Markham, the Greater Toronto Area (GTA), and remotely across Ontario.',
   email: 'info@instathrive.ca',
   phone: '(905) 555-0194',
+  phoneHref: 'tel:+19055550194',
   links: {
     clientPortal: 'https://portal.placeholder-link.com',
-    booking: 'https://bookings.cloud.microsoft/owa/calendar/InstaThriveAccounting1@instathrive.ca/bookings/',
-    calendly: 'https://bookings.cloud.microsoft/owa/calendar/InstaThriveAccounting1@instathrive.ca/bookings/',
+    booking:
+      'https://bookings.cloud.microsoft/owa/calendar/InstaThriveAccounting1@instathrive.ca/bookings/',
+    calendly:
+      'https://bookings.cloud.microsoft/owa/calendar/InstaThriveAccounting1@instathrive.ca/bookings/',
   },
 };
 
 export const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Free Tools', href: '#free-tools' },
-  { label: 'Switching', href: '#switching' },
-  { label: 'About', href: '#about' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Services', type: 'route', to: '/services' },
+  { label: 'Pricing', type: 'anchor', href: '#pricing' },
+  { label: 'Free Tools', type: 'anchor', href: '#free-tools' },
+  { label: 'Insights', type: 'route', to: '/blog' },
+  { label: 'About', type: 'anchor', href: '#about' },
+  { label: 'FAQ', type: 'anchor', href: '#faq' },
 ];

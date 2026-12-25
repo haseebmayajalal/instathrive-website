@@ -12,6 +12,10 @@ export default function Logo({ variant = 'dark', className = '' }) {
         <img
           src="/instathrive-logo.jpg"
           alt={`${SITE_CONFIG.firmName} — ${SITE_CONFIG.slogan}`}
+          width="118"
+          height="40"
+          loading="lazy"
+          decoding="async"
           className="h-9 w-auto object-contain sm:h-10"
         />
       </span>
@@ -23,6 +27,10 @@ export default function Logo({ variant = 'dark', className = '' }) {
       <img
         src="/instathrive-logo.jpg"
         alt={`${SITE_CONFIG.firmName} — ${SITE_CONFIG.slogan}`}
+        width="130"
+        height="44"
+        fetchPriority="high"
+        decoding="async"
         className="h-10 w-auto object-contain sm:h-11"
       />
     </span>

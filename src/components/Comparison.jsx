@@ -6,12 +6,12 @@ const COMPARISON_ROWS = [
   {
     category: 'Billing',
     traditional: 'Surprise hourly bills for quick emails',
-    instathrive: 'Transparent fixed-fee quotes',
+    instathrive: 'Transparent fixed-fee quotes agreed upfront',
   },
   {
     category: 'Access',
     traditional: 'Handed off to junior staff or call centres',
-    instathrive: 'Direct senior-level access',
+    instathrive: 'Direct access to your senior accountant',
   },
   {
     category: 'Document Sharing',
@@ -21,7 +21,7 @@ const COMPARISON_ROWS = [
   {
     category: 'Data Location',
     traditional: 'Often outsourced offshore',
-    instathrive: '100% Canadian — zero outsourcing',
+    instathrive: '100% Canadian, zero outsourcing',
   },
   {
     category: 'Community Impact',
@@ -34,80 +34,76 @@ export default function Comparison() {
   return (
     <section
       aria-labelledby="comparison-heading"
-      className="border-y border-slate-200/80 bg-slate-50 py-20 sm:py-24"
+      className="border-y border-hairline bg-paper py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-red">
-            Why Switch
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-red">
+            Why Clients Switch
           </p>
           <h2
             id="comparison-heading"
-            className="mt-3 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl"
+            className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
           >
-            Traditional Accounting Firms vs. {SITE_CONFIG.firmName}
+            How {SITE_CONFIG.firmName} compares to a traditional firm.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
-            Accounting shouldn&apos;t feel opaque, slow, or intimidating. See
-            how a modern Canadian cloud practice compares side by side.
+          <p className="mt-3 text-base leading-relaxed text-slate-600">
+            Accounting should feel clear and dependable, not slow or
+            unpredictable.
           </p>
         </div>
 
-        {/* Side-by-Side Comparison Card */}
-        <div className="mt-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
-          {/* Desktop Column Headers */}
-          <div className="hidden grid-cols-12 border-b border-slate-200 bg-slate-50/90 md:grid">
-            <div className="col-span-3 px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
-              Category
+        {/* Clean Hairline Comparison Table */}
+        <div className="mt-12 overflow-hidden rounded-xl border border-hairline bg-white shadow-subtle">
+          <div className="hidden grid-cols-12 border-b border-hairline bg-paper-alt/70 md:grid">
+            <div className="col-span-3 px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600">
+              Area
             </div>
-            <div className="col-span-4 border-l border-slate-200 px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
+            <div className="col-span-4 border-l border-hairline px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600">
               Traditional Accounting Firms
             </div>
-            <div className="col-span-5 border-l border-emerald-200/80 bg-brand-emeraldLight/70 px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-brand-emeraldDark">
-              {SITE_CONFIG.firmName} (Modern Cloud Partner)
+            <div className="col-span-5 border-l border-emerald-200/80 bg-brand-emeraldLight/70 px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-emeraldDark">
+              {SITE_CONFIG.firmName}
             </div>
           </div>
 
-          <div className="divide-y divide-slate-200/90">
+          <div className="divide-y divide-hairline">
             {COMPARISON_ROWS.map((row) => (
               <div
                 key={row.category}
                 className="grid grid-cols-1 md:grid-cols-12"
               >
-                {/* Category Label */}
-                <div className="bg-slate-50/60 px-5 py-3.5 md:col-span-3 md:flex md:items-center md:bg-white md:px-6 md:py-5">
-                  <span className="font-display text-sm font-bold text-navy">
+                <div className="bg-paper/60 px-5 py-3.5 md:col-span-3 md:flex md:items-center md:bg-white md:px-6 md:py-5">
+                  <span className="text-sm font-semibold text-ink">
                     {row.category}
                   </span>
                 </div>
 
-                {/* Traditional Firm Column */}
-                <div className="flex items-start gap-2.5 border-t border-slate-100 px-5 py-3.5 md:col-span-4 md:items-center md:border-l md:border-t-0 md:border-slate-200 md:px-6 md:py-5">
+                <div className="flex items-start gap-2.5 border-t border-hairline px-5 py-3.5 md:col-span-4 md:items-center md:border-l md:border-t-0 md:px-6 md:py-5">
                   <XCircle
-                    className="mt-0.5 h-5 w-5 shrink-0 text-rose-400 md:mt-0"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-rose-400 md:mt-0"
                     aria-hidden="true"
                   />
                   <div>
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 md:hidden">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 md:hidden">
                       Traditional Firms
                     </span>
-                    <span className="text-sm text-slate-500">
+                    <span className="text-sm text-slate-600">
                       {row.traditional}
                     </span>
                   </div>
                 </div>
 
-                {/* InstaThrive Column */}
-                <div className="flex items-start gap-2.5 border-t border-emerald-100 bg-brand-emeraldLight/45 px-5 py-4 md:col-span-5 md:items-center md:border-l md:border-t-0 md:border-emerald-200/70 md:px-6 md:py-5">
+                <div className="flex items-start gap-2.5 border-t border-emerald-100 bg-brand-emeraldLight/40 px-5 py-4 md:col-span-5 md:items-center md:border-l md:border-t-0 md:border-emerald-200/70 md:px-6 md:py-5">
                   <CheckCircle2
-                    className="mt-0.5 h-5 w-5 shrink-0 text-brand-emerald md:mt-0"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-brand-emerald md:mt-0"
                     aria-hidden="true"
                   />
                   <div>
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-brand-emerald md:hidden">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-brand-emeraldDark md:hidden">
                       {SITE_CONFIG.firmName}
                     </span>
-                    <span className="text-sm font-semibold text-navy">
+                    <span className="text-sm font-semibold text-ink">
                       {row.instathrive}
                     </span>
                   </div>

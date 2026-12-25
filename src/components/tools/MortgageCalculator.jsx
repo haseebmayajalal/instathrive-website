@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useDeferredValue } from 'react';
 import {
   ResponsiveContainer,
   AreaChart,
@@ -9,7 +9,7 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
-import { TrendingDown, CalendarClock, PiggyBank } from 'lucide-react';
+import { TrendingDown, CalendarClock, PiggyBank, Calendar } from 'lucide-react';
 
 const formatCurrency = (val) =>
   new Intl.NumberFormat('en-CA', {
@@ -96,7 +96,7 @@ function simulateMortgage({
   };
 }
 
-export default function MortgageCalculator() {
+export default function MortgageCalculator({ onOpenCalendly }) {
   const [balance, setBalance] = useState(500000);
   const [rate, setRate] = useState(4.5);
   const [amortization, setAmortization] = useState(25);
@@ -105,10 +105,16 @@ export default function MortgageCalculator() {
   const [doubleUp, setDoubleUp] = useState(false);
   const [annualLumpSum, setAnnualLumpSum] = useState(5000);
 
+  const deferredBalance = useDeferredValue(balance);
+  const deferredRate = useDeferredValue(rate);
+  const deferredAmort = useDeferredValue(amortization);
+  const deferredExtra = useDeferredValue(extraMonthly);
+  const deferredLump = useDeferredValue(annualLumpSum);
+
   const results = useMemo(() => {
-    const safeBalance = Math.max(50000, Number(balance) || 50000);
-    const safeRate = Math.max(0.1, Math.min(15, Number(rate) || 0.1));
-    const safeAmort = Math.max(5, Math.min(30, Number(amortization) || 25));
+    const safeBalance = Math.max(50000, Number(deferredBalance) || 50000);
+    const safeRate = Math.max(0.1, Math.min(15, Number(deferredRate) || 0.1));
+    const safeAmort = Math.max(5, Math.min(30, Number(deferredAmort) || 25));
 
     const standard = simulateMortgage({
       principal: safeBalance,
@@ -125,9 +131,9 @@ export default function MortgageCalculator() {
       annualRatePct: safeRate,
       amortYears: safeAmort,
       frequency,
-      extraMonthly: Math.max(0, Number(extraMonthly) || 0),
+      extraMonthly: Math.max(0, Number(deferredExtra) || 0),
       doubleUp,
-      annualLumpSum: Math.max(0, Number(annualLumpSum) || 0),
+      annualLumpSum: Math.max(0, Number(deferredLump) || 0),
     });
 
     const interestSaved = Math.max(
@@ -173,7 +179,15 @@ export default function MortgageCalculator() {
       payoffLabel,
       chartData,
     };
-  }, [balance, rate, amortization, frequency, extraMonthly, doubleUp, annualLumpSum]);
+  }, [
+    deferredBalance,
+    deferredRate,
+    deferredAmort,
+    frequency,
+    deferredExtra,
+    doubleUp,
+    deferredLump,
+  ]);
 
   return (
     <div className="space-y-6">
@@ -308,7 +322,7 @@ export default function MortgageCalculator() {
                 <PiggyBank className="h-4 w-4" aria-hidden="true" />
                 Total Interest Saved
               </div>
-              <p className="mt-1.5 font-display text-2xl font-extrabold text-brand-emeraldDark">
+              <p className="mt-1.5 font-display text-2xl font-extrabold tabular-nums text-brand-emeraldDark">
                 {formatCurrency(results.interestSaved)}
               </p>
             </div>
@@ -318,7 +332,7 @@ export default function MortgageCalculator() {
                 <TrendingDown className="h-4 w-4 text-brand-red" aria-hidden="true" />
                 Time Shaved Off
               </div>
-              <p className="mt-1.5 font-display text-2xl font-extrabold text-navy">
+              <p className="mt-1.5 font-display text-2xl font-extrabold tabular-nums text-navy">
                 {results.yearsSaved}y {results.remMonthsSaved}m
               </p>
             </div>
@@ -328,7 +342,7 @@ export default function MortgageCalculator() {
                 <CalendarClock className="h-4 w-4 text-navy" aria-hidden="true" />
                 New Payoff Date
               </div>
-              <p className="mt-1.5 font-display text-2xl font-extrabold text-navy">
+              <p className="mt-1.5 font-display text-2xl font-extrabold tabular-nums text-navy">
                 {results.payoffLabel}
               </p>
             </div>
@@ -393,6 +407,7 @@ export default function MortgageCalculator() {
                     strokeWidth={2}
                     strokeDasharray="5 5"
                     fill="url(#stdGrad)"
+                    isAnimationActive={false}
                   />
                   <Area
                     type="monotone"
@@ -401,11 +416,37 @@ export default function MortgageCalculator() {
                     stroke="#059669"
                     strokeWidth={2.5}
                     fill="url(#accGrad)"
+                    isAnimationActive={false}
                   />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
           </div>
+
+          {onOpenCalendly && (
+            <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 sm:flex-row sm:items-center">
+              <p className="text-xs leading-relaxed text-slate-700">
+                <strong className="font-semibold text-navy">
+                  Debating mortgage prepayments vs. RRSP/TFSA or rental tax deductions?
+                </strong>{' '}
+                We can help you model the tax-smart option.
+              </p>
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenCalendly(
+                    `Discuss tax-smart mortgage vs. RRSP/TFSA strategy (modeled ${formatCurrency(
+                      results.interestSaved
+                    )} interest savings).`
+                  )
+                }
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-navy-light"
+              >
+                <Calendar className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                Book a Free 15-Min Call
+              </button>
+            </div>
+          )}
 
           <p className="text-xs italic text-slate-500">
             Uses standard Canadian semi-annual compounding for fixed-rate

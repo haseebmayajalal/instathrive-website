@@ -1,4 +1,4 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import {
   Calculator,
   ClipboardCheck,
@@ -9,8 +9,11 @@ import {
 import FeeEstimator from './tools/FeeEstimator';
 import TaxChecklist from './tools/TaxChecklist';
 
-const MortgageCalculator = lazy(() => import('./tools/MortgageCalculator'));
-const RetirementCalculator = lazy(() => import('./tools/RetirementCalculator'));
+const loadMortgage = () => import('./tools/MortgageCalculator');
+const loadRetirement = () => import('./tools/RetirementCalculator');
+
+const MortgageCalculator = lazy(loadMortgage);
+const RetirementCalculator = lazy(loadRetirement);
 
 const TABS = [
   {
@@ -30,48 +33,74 @@ const TABS = [
     label: 'Canadian Mortgage Paydown',
     shortLabel: 'Mortgage Paydown',
     icon: Home,
+    prefetch: loadMortgage,
   },
   {
     id: 'retirement',
     label: 'Compound Growth to 65',
     shortLabel: 'Compound Growth',
     icon: LineChart,
+    prefetch: loadRetirement,
   },
 ];
 
-export default function ToolsHub({ onOpenCalendly }) {
+export default function ToolsHub({
+  onOpenCalendly,
+  externalTab = null,
+  estimatorPreset = null,
+}) {
   const [activeTab, setActiveTab] = useState('estimator');
+
+  useEffect(() => {
+    if (externalTab && TABS.some((t) => t.id === externalTab)) {
+      setActiveTab(externalTab);
+    }
+  }, [externalTab]);
+
+  const handleTabKeyDown = (e, idx) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      const next = TABS[(idx + 1) % TABS.length];
+      setActiveTab(next.id);
+      document.getElementById(`tool-tab-${next.id}`)?.focus();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const prev = TABS[(idx - 1 + TABS.length) % TABS.length];
+      setActiveTab(prev.id);
+      document.getElementById(`tool-tab-${prev.id}`)?.focus();
+    }
+  };
 
   return (
     <section
       id="free-tools"
-      className="scroll-mt-20 border-y border-slate-200/80 bg-slate-50 py-20 sm:py-24"
+      className="scroll-mt-20 border-y border-hairline bg-paper py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-red">
+        {/* Editorial Left-Aligned Header */}
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-red">
             Free Interactive Calculators &amp; Checklists
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-            Free Canadian Tax &amp; Financial Tools
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Free Canadian tax and financial tools.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
-            Get an instant ballpark quote, generate your exact CRA document
-            checklist, or run Canadian mortgage and compound-growth scenarios—no
-            email gate required.
+          <p className="mt-3 text-base leading-relaxed text-slate-600">
+            Estimate your fixed fee, build a tailored CRA document checklist, or
+            model Canadian mortgage paydown and long-term compounding with no
+            email signup required.
           </p>
         </div>
 
         {/* Tabbed Card Container */}
-        <div className="mt-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+        <div className="mt-10 overflow-hidden rounded-xl border border-hairline bg-white shadow-card">
           {/* Tab Selector Bar */}
           <div
             role="tablist"
             aria-label="Free Canadian Financial Tools"
-            className="grid grid-cols-2 border-b border-slate-200 bg-slate-50/90 lg:grid-cols-4"
+            className="grid grid-cols-2 border-b border-hairline bg-paper-alt/65 lg:grid-cols-4"
           >
-            {TABS.map((tab) => {
+            {TABS.map((tab, idx) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
               return (
@@ -80,18 +109,22 @@ export default function ToolsHub({ onOpenCalendly }) {
                   id={`tool-tab-${tab.id}`}
                   role="tab"
                   type="button"
+                  tabIndex={isActive ? 0 : -1}
                   aria-selected={isActive}
                   aria-controls={`tool-panel-${tab.id}`}
                   onClick={() => setActiveTab(tab.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                  onMouseEnter={() => tab.prefetch?.()}
+                  onFocus={() => tab.prefetch?.()}
                   className={`relative flex items-center justify-center gap-2 border-b-2 px-3 py-4 text-xs font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-red sm:px-4 sm:text-sm ${
                     isActive
                       ? 'border-brand-red bg-white text-navy'
-                      : 'border-transparent text-slate-500 hover:bg-white/60 hover:text-navy'
+                      : 'border-transparent text-slate-600 hover:bg-white/60 hover:text-navy'
                   }`}
                 >
                   <Icon
                     className={`h-4 w-4 shrink-0 ${
-                      isActive ? 'text-brand-red' : 'text-slate-400'
+                      isActive ? 'text-brand-red' : 'text-slate-500'
                     }`}
                     aria-hidden="true"
                   />
@@ -110,7 +143,10 @@ export default function ToolsHub({ onOpenCalendly }) {
             className="p-5 sm:p-8"
           >
             {activeTab === 'estimator' && (
-              <FeeEstimator onOpenCalendly={onOpenCalendly} />
+              <FeeEstimator
+                onOpenCalendly={onOpenCalendly}
+                presetService={estimatorPreset}
+              />
             )}
             {activeTab === 'checklist' && <TaxChecklist />}
             {activeTab === 'mortgage' && (
@@ -122,7 +158,7 @@ export default function ToolsHub({ onOpenCalendly }) {
                   </div>
                 }
               >
-                <MortgageCalculator />
+                <MortgageCalculator onOpenCalendly={onOpenCalendly} />
               </Suspense>
             )}
             {activeTab === 'retirement' && (
@@ -134,7 +170,7 @@ export default function ToolsHub({ onOpenCalendly }) {
                   </div>
                 }
               >
-                <RetirementCalculator />
+                <RetirementCalculator onOpenCalendly={onOpenCalendly} />
               </Suspense>
             )}
           </div>

@@ -14,7 +14,8 @@ const FAQ_ITEMS = [
       'Yes—100%. All tax preparation, bookkeeping, and advisory work is completed in-house in Canada with zero offshore outsourcing. Your sensitive records are stored and exchanged through our bank-level encrypted Canadian client portal.',
   },
   {
-    question: 'How do I securely send my T4s, receipts, and corporate documents?',
+    question:
+      'How do I securely send my T4s, receipts, and corporate documents?',
     answer:
       'We use an encrypted, passwordless magic-link Client Login portal so you never have to email sensitive PDFs, SINs, or tax slips. Just click your secure link, drag and drop PDFs or snap photos from your phone in two clicks, and you are done.',
   },
@@ -50,17 +51,17 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="scroll-mt-20 border-t border-slate-200/80 bg-white py-20 sm:py-24"
+      className="scroll-mt-20 border-t border-hairline bg-paper py-20 sm:py-24"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-red">
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-red">
             Frequently Asked Questions
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-            Straightforward answers, zero accounting jargon
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Straightforward answers, without the jargon.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
+          <p className="mt-3 text-base leading-relaxed text-slate-600">
             Everything you want to know about $0 profit community filing,
             Canadian data security, switching firms, and fixed-fee pricing.
           </p>
@@ -75,10 +76,10 @@ export default function FAQ() {
             return (
               <div
                 key={item.question}
-                className={`overflow-hidden rounded-2xl border bg-white transition-all ${
+                className={`overflow-hidden rounded-xl border bg-white transition-colors ${
                   isOpen
-                    ? 'border-slate-300 shadow-subtle'
-                    : 'border-slate-200/90 hover:border-slate-300'
+                    ? 'border-ink/25 shadow-subtle'
+                    : 'border-hairline hover:border-ink/25'
                 }`}
               >
                 <h3>
@@ -90,7 +91,7 @@ export default function FAQ() {
                     onClick={() => toggleItem(idx)}
                     className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-red"
                   >
-                    <span className="font-display text-base font-bold text-navy sm:text-[17px]">
+                    <span className="font-sans text-base font-semibold text-ink sm:text-[17px]">
                       {item.question}
                     </span>
                     <ChevronDown
@@ -102,25 +103,35 @@ export default function FAQ() {
                   </button>
                 </h3>
 
+                {/* Smooth CSS Grid Accordion Transition */}
                 <div
                   id={panelId}
                   role="region"
                   aria-labelledby={buttonId}
-                  hidden={!isOpen}
-                  className="border-t border-slate-100 bg-slate-50/40 px-6 pb-5 pt-4 text-sm leading-relaxed text-slate-600 sm:text-[15px]"
+                  aria-hidden={!isOpen}
+                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                    isOpen
+                      ? 'grid-rows-[1fr] opacity-100'
+                      : 'grid-rows-[0fr] opacity-0'
+                  }`}
                 >
-                  <p>{item.answer}</p>
-                  {idx === 2 && (
-                    <a
-                      href={SITE_CONFIG.links.clientPortal}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-emerald hover:text-brand-emeraldDark"
-                    >
-                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                      Open the Client Login Portal
-                    </a>
-                  )}
+                  <div className="overflow-hidden">
+                    <div className="border-t border-slate-100 bg-slate-50/40 px-6 pb-5 pt-4 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                      <p>{item.answer}</p>
+                      {idx === 2 && (
+                        <a
+                          href={SITE_CONFIG.links.clientPortal}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tabIndex={isOpen ? 0 : -1}
+                          className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-emerald hover:text-brand-emeraldDark"
+                        >
+                          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                          Open the Client Login Portal
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
             );

@@ -3,8 +3,17 @@ import { Lock, Calendar, Mail, Phone, MapPin } from 'lucide-react';
 import Logo from './Logo';
 import { NAV_LINKS, SITE_CONFIG } from '../constants/site';
 
-export default function Footer({ onOpenLegal, onOpenCalendly }) {
+export default function Footer({ onOpenLegal, onOpenCalendly, onNavigate }) {
   const currentYear = new Date().getFullYear();
+
+  const handleNavClick = (e, link) => {
+    e.preventDefault();
+    if (link.type === 'route') {
+      onNavigate?.(link.to);
+    } else {
+      onNavigate?.('/', link.href);
+    }
+  };
 
   return (
     <footer className="border-t border-slate-800 bg-navy text-slate-300">
@@ -12,7 +21,14 @@ export default function Footer({ onOpenLegal, onOpenCalendly }) {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <a href="#top" aria-label={`${SITE_CONFIG.firmName} Home`}>
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate?.('/');
+              }}
+              aria-label={`${SITE_CONFIG.firmName} Home`}
+            >
               <Logo variant="light" />
             </a>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
@@ -29,9 +45,10 @@ export default function Footer({ onOpenLegal, onOpenCalendly }) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {NAV_LINKS.map((link) => (
-                <li key={link.href}>
+                <li key={link.label}>
                   <a
-                    href={link.href}
+                    href={link.type === 'route' ? link.to : `/${link.href}`}
+                    onClick={(e) => handleNavClick(e, link)}
                     className="text-slate-400 transition-colors hover:text-white"
                   >
                     {link.label}
@@ -40,7 +57,11 @@ export default function Footer({ onOpenLegal, onOpenCalendly }) {
               ))}
               <li>
                 <a
-                  href="#contact"
+                  href="/#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.('/', '#contact');
+                  }}
                   className="text-slate-400 transition-colors hover:text-white"
                 >
                   Contact
@@ -97,7 +118,7 @@ export default function Footer({ onOpenLegal, onOpenCalendly }) {
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
                 <a
-                  href="tel:+19055550194"
+                  href={SITE_CONFIG.phoneHref}
                   className="transition-colors hover:text-white"
                 >
                   {SITE_CONFIG.phone}

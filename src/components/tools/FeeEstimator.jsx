@@ -1,10 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Calculator,
   Calendar,
   Check,
   HeartHandshake,
-  Sparkles,
+  ShieldCheck,
 } from 'lucide-react';
 
 const SERVICE_TYPES = [
@@ -20,8 +20,17 @@ const TX_TIERS = [
   { id: 'over200', label: '200+ / mo', bookkeepingPrice: 595, bundleBase: 665 },
 ];
 
-export default function FeeEstimator({ onOpenCalendly }) {
+export default function FeeEstimator({ onOpenCalendly, presetService = null }) {
   const [serviceType, setServiceType] = useState('t1');
+
+  useEffect(() => {
+    if (
+      presetService &&
+      SERVICE_TYPES.some((item) => item.id === presetService)
+    ) {
+      setServiceType(presetService);
+    }
+  }, [presetService]);
 
   // Personal T1 toggles
   const [isCommunityQualifying, setIsCommunityQualifying] = useState(false);
@@ -355,14 +364,14 @@ export default function FeeEstimator({ onOpenCalendly }) {
                 {estimate.isCommunity ? (
                   <HeartHandshake className="h-3 w-3" aria-hidden="true" />
                 ) : (
-                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                  <ShieldCheck className="h-3 w-3" aria-hidden="true" />
                 )}
                 {estimate.badge}
               </span>
             </div>
 
             <div className="mt-5 flex items-baseline gap-2">
-              <span className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              <span className="font-display text-4xl font-extrabold tabular-nums tracking-tight text-white sm:text-5xl">
                 ${estimate.total.toLocaleString('en-CA')}
               </span>
               <span className="text-sm font-medium text-slate-300">
@@ -383,7 +392,7 @@ export default function FeeEstimator({ onOpenCalendly }) {
                     />
                     <span>{item.label}</span>
                   </span>
-                  <span className="shrink-0 font-semibold text-white">
+                  <span className="shrink-0 font-semibold tabular-nums text-white">
                     ${item.amount.toLocaleString('en-CA')}
                   </span>
                 </div>

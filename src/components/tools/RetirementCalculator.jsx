@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useDeferredValue } from 'react';
 import {
   ResponsiveContainer,
   AreaChart,
@@ -9,7 +9,7 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
-import { TrendingUp, Wallet, Sparkles, Info } from 'lucide-react';
+import { TrendingUp, Wallet, Percent, Info, Calendar } from 'lucide-react';
 
 const formatCurrency = (val) =>
   new Intl.NumberFormat('en-CA', {
@@ -18,12 +18,16 @@ const formatCurrency = (val) =>
     maximumFractionDigits: 0,
   }).format(val);
 
-export default function RetirementCalculator() {
+export default function RetirementCalculator({ onOpenCalendly }) {
   const [currentAge, setCurrentAge] = useState(35);
   const [retirementAge, setRetirementAge] = useState(65);
   const [startingInvestment, setStartingInvestment] = useState(25000);
   const [monthlyContribution, setMonthlyContribution] = useState(500);
   const [annualReturn, setAnnualReturn] = useState(7);
+
+  const deferredStart = useDeferredValue(startingInvestment);
+  const deferredMonthly = useDeferredValue(monthlyContribution);
+  const deferredReturn = useDeferredValue(annualReturn);
 
   const safeCurrentAge = Math.max(18, Math.min(70, Number(currentAge) || 35));
   const safeRetirementAge = Math.max(
@@ -32,9 +36,9 @@ export default function RetirementCalculator() {
   );
 
   const projection = useMemo(() => {
-    const start = Math.max(0, Number(startingInvestment) || 0);
-    const monthly = Math.max(0, Number(monthlyContribution) || 0);
-    const rate = Math.max(0, Math.min(15, Number(annualReturn) || 0)) / 100;
+    const start = Math.max(0, Number(deferredStart) || 0);
+    const monthly = Math.max(0, Number(deferredMonthly) || 0);
+    const rate = Math.max(0, Math.min(15, Number(deferredReturn) || 0)) / 100;
     const monthlyRate = rate / 12;
     const totalYears = safeRetirementAge - safeCurrentAge;
 
@@ -80,9 +84,9 @@ export default function RetirementCalculator() {
   }, [
     safeCurrentAge,
     safeRetirementAge,
-    startingInvestment,
-    monthlyContribution,
-    annualReturn,
+    deferredStart,
+    deferredMonthly,
+    deferredReturn,
   ]);
 
   return (
@@ -194,7 +198,7 @@ export default function RetirementCalculator() {
                 <TrendingUp className="h-4 w-4 text-red-400" aria-hidden="true" />
                 Portfolio at Age {safeRetirementAge}
               </div>
-              <p className="mt-1.5 font-display text-2xl font-extrabold text-white">
+              <p className="mt-1.5 font-display text-2xl font-extrabold tabular-nums text-white">
                 {formatCurrency(projection.finalTotal)}
               </p>
             </div>
@@ -204,17 +208,17 @@ export default function RetirementCalculator() {
                 <Wallet className="h-4 w-4 text-navy" aria-hidden="true" />
                 Total Contributions
               </div>
-              <p className="mt-1.5 font-display text-2xl font-extrabold text-navy">
+              <p className="mt-1.5 font-display text-2xl font-extrabold tabular-nums text-navy">
                 {formatCurrency(projection.finalContributions)}
               </p>
             </div>
 
             <div className="rounded-xl border border-emerald-200 bg-brand-emeraldLight p-4">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-brand-emeraldDark">
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <Percent className="h-4 w-4" aria-hidden="true" />
                 Income on Income
               </div>
-              <p className="mt-1.5 font-display text-2xl font-extrabold text-brand-emeraldDark">
+              <p className="mt-1.5 font-display text-2xl font-extrabold tabular-nums text-brand-emeraldDark">
                 {formatCurrency(projection.finalGrowth)}
               </p>
               <p className="mt-0.5 text-[11px] font-semibold text-brand-emerald">
@@ -283,6 +287,7 @@ export default function RetirementCalculator() {
                     stroke="#0F172A"
                     strokeWidth={2}
                     fill="url(#contribGrad)"
+                    isAnimationActive={false}
                   />
                   <Area
                     type="monotone"
@@ -292,11 +297,35 @@ export default function RetirementCalculator() {
                     stroke="#059669"
                     strokeWidth={2.5}
                     fill="url(#growthGrad)"
+                    isAnimationActive={false}
                   />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
           </div>
+
+          {onOpenCalendly && (
+            <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 sm:flex-row sm:items-center">
+              <p className="text-xs leading-relaxed text-slate-700">
+                <strong className="font-semibold text-navy">
+                  Want to optimize RRSP vs. TFSA, FHSA, or corporate dividends?
+                </strong>{' '}
+                Book a quick planning call with our Canadian tax team.
+              </p>
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenCalendly(
+                    `Discuss Canadian RRSP/TFSA/FHSA & corporate tax-sheltered wealth strategy.`
+                  )
+                }
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-navy-light"
+              >
+                <Calendar className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                Book a Free 15-Min Call
+              </button>
+            </div>
+          )}
 
           <p className="text-xs italic text-slate-500">
             For illustrative and educational purposes only; not personalized

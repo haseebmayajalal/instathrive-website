@@ -144,7 +144,7 @@ export default function Contact({ selectedService, onOpenCalendly }) {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 border-t border-slate-200/80 bg-slate-50 py-20 sm:py-24"
+      className="scroll-mt-20 border-t border-hairline bg-white py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
@@ -220,7 +220,7 @@ export default function Contact({ selectedService, onOpenCalendly }) {
                 <dd>
                   <p className="text-xs font-medium text-slate-500">Phone</p>
                   <a
-                    href="tel:+19055550194"
+                    href={SITE_CONFIG.phoneHref}
                     className="font-semibold text-navy hover:text-brand-red"
                   >
                     {SITE_CONFIG.phone}
@@ -245,7 +245,7 @@ export default function Contact({ selectedService, onOpenCalendly }) {
 
           {/* Right Column: Contact Form Card */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card sm:p-8">
+            <div className="rounded-xl border border-hairline bg-paper p-6 shadow-subtle sm:p-8">
               {submitted ? (
                 <div
                   role="status"

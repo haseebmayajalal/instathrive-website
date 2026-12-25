@@ -12,14 +12,24 @@
     <!-- TEMPORARY PRE-LAUNCH: Remove before public SEO launch -->
     <meta name="robots" content="noindex, nofollow" />
 
-    <!-- Open Graph -->
+    <!-- Open Graph & Social -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_CA" />
+    <meta property="og:url" content="https://instathrive.ca/" />
     <meta property="og:title" content="InstaThrive | Modern Bookkeeping, Small Business &amp; Personal Tax" />
     <meta
       property="og:description"
       content="Work directly with your dedicated Canadian accountant. Fair fixed-fee pricing, zero outsourcing, and effortless paperless workflows in Brampton, GTA &amp; Ontario."
     />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="InstaThrive | File It, and Grow" />
+    <meta
+      name="twitter:description"
+      content="100% Canadian cloud accounting in Brampton, ON. Fixed-fee personal tax, corporate tax, bookkeeping, and free Canadian financial tools."
+    />
+
+    <!-- DNS Prefetch for Microsoft Bookings -->
+    <link rel="dns-prefetch" href="https://bookings.cloud.microsoft" />
 
     <!-- Favicon matching InstaThrive Red Arrow Growth Mark -->
     <link
@@ -28,11 +38,11 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230F172A'/%3E%3Cpath d='M8 25l6-7 4 3 9-11' stroke='%23D91119' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M21 10h6v6' stroke='%23D91119' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
     />
 
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <!-- Google Fonts: Newsreader (Editorial Serif) & Inter (Clean Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap"
       rel="stylesheet"
     />
 
@@ -66,7 +76,7 @@
       }
     </script>
   </head>
-  <body class="bg-white text-slate-800 antialiased selection:bg-red-100 selection:text-slate-900">
+  <body class="bg-paper text-slate-800 antialiased selection:bg-red-100 selection:text-ink">
     <!-- Hidden static form for Netlify Forms build-time detection (React SPA requirement) -->
     <form
       name="contact"
@@ -88,6 +98,14 @@
         <option value="Other">Other</option>
       </select>
       <textarea name="message"></textarea>
+    </form>
+
+    <!-- Hidden static form for floating Quick Chat panel (Netlify Forms detection) -->
+    <form name="quick-chat" method="POST" data-netlify="true" hidden>
+      <input type="hidden" name="form-name" value="quick-chat" />
+      <input type="text" name="name" />
+      <input type="text" name="contact" />
+      <textarea name="question"></textarea>
     </form>
 
     <div id="root"></div>

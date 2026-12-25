@@ -3,8 +3,8 @@ import {
   Check,
   ArrowRight,
   HeartHandshake,
-  Sparkles,
   Calendar,
+  Calculator,
 } from 'lucide-react';
 
 const PRICING_TIERS = [
@@ -14,7 +14,7 @@ const PRICING_TIERS = [
     cadence: '/ return',
     note: 'Self-employed returns from $295',
     description:
-      'Complete, accurate personal tax preparation for individuals, families, investors, and rental owners.',
+      'Accurate personal tax preparation for individuals, families, investors, and rental property owners.',
     features: [
       'Passwordless 2-click digital document upload',
       'Authorized CRA EFILE submission',
@@ -23,7 +23,8 @@ const PRICING_TIERS = [
     ],
     popular: false,
     ctaLabel: 'Get a Custom Quote',
-    modalNote: 'Get a tailored fixed-fee quote for your Personal Tax (T1) return.',
+    modalNote:
+      'Get a tailored fixed-fee quote for your Personal Tax (T1) return.',
   },
   {
     name: 'Small Business Corporate Tax (T2)',
@@ -31,7 +32,7 @@ const PRICING_TIERS = [
     cadence: '/ year',
     note: 'Assumes clean, reconciled books; cleanup quoted separately',
     description:
-      'End-to-end corporate year-end compliance and proactive tax planning for Canadian-controlled private corporations.',
+      'Corporate year-end financial statements, T2 compliance, and proactive owner compensation planning.',
     features: [
       'Year-end compilation & financial statements',
       'T2 corporate tax return & CRA EFILE',
@@ -40,7 +41,8 @@ const PRICING_TIERS = [
     ],
     popular: false,
     ctaLabel: 'Get a Custom Quote',
-    modalNote: 'Get a fixed-fee quote for your Small Business Corporate Tax (T2) filing.',
+    modalNote:
+      'Get a fixed-fee quote for your Small Business Corporate Tax (T2) filing.',
   },
   {
     name: 'Monthly Bookkeeping',
@@ -48,7 +50,7 @@ const PRICING_TIERS = [
     cadence: '/ month',
     note: 'Up to 50–75 monthly transactions',
     description:
-      'Hands-off cloud bookkeeping, GST/HST filings, and clear monthly financials so you always know your numbers.',
+      'Hands-off cloud bookkeeping, GST/HST filings, and monthly financials so you always know where you stand.',
     features: [
       'Monthly bank & credit card reconciliations',
       'GST/HST return preparation & filing',
@@ -57,73 +59,75 @@ const PRICING_TIERS = [
     ],
     popular: true,
     ctaLabel: 'Book a Free Discovery Call',
-    modalNote: 'Book a free 15-minute call to set up your Monthly Bookkeeping plan.',
+    modalNote:
+      'Book a free 15-minute call to set up your Monthly Bookkeeping plan.',
   },
 ];
 
-export default function Pricing({ onOpenCalendly, onSelectService }) {
+export default function Pricing({
+  onOpenCalendly,
+  onSelectService,
+  onLaunchTool,
+}) {
   return (
     <section id="pricing" className="scroll-mt-20 bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-red">
+        {/* Editorial Left-Aligned Header */}
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-red">
             Transparent Pricing
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-            Fair, &ldquo;Starting At&rdquo; Fixed-Fee Pricing
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Clear starting prices, agreed in writing before we begin.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
-            No surprise hourly bills. Every engagement starts with a clear,
+          <p className="mt-3 text-base leading-relaxed text-slate-600">
+            No surprise hourly invoices. Every engagement starts with a clear,
             fixed-fee quote (all prices + HST).
           </p>
         </div>
 
         {/* 3-Column Pricing Cards */}
-        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
           {PRICING_TIERS.map((tier) => (
             <div
               key={tier.name}
-              className={`relative flex flex-col rounded-2xl border bg-white p-7 sm:p-8 ${
+              className={`relative flex flex-col rounded-xl border bg-white p-7 transition-colors sm:p-8 ${
                 tier.popular
-                  ? 'border-brand-red/40 shadow-card ring-2 ring-brand-red/15'
-                  : 'border-slate-200 shadow-subtle'
+                  ? 'border-brand-red/50 shadow-card ring-1 ring-brand-red/15'
+                  : 'border-hairline hover:border-ink/30'
               }`}
             >
               {tier.popular && (
-                <div className="absolute -top-3.5 left-7 inline-flex items-center gap-1.5 rounded-full bg-brand-red px-3.5 py-1 text-xs font-bold text-white shadow-sm">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <div className="mb-4 inline-flex w-fit items-center rounded-md bg-brand-red px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                   Most Popular
                 </div>
               )}
 
-              <h3 className="font-display text-xl font-bold text-navy">
+              <h3 className="font-display text-2xl font-semibold text-ink">
                 {tier.name}
               </h3>
 
-              <div className="mt-4 flex items-baseline gap-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <div className="mt-4">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   Starting at
                 </span>
-              </div>
-              <div className="mt-1 flex items-baseline gap-1.5">
-                <span className="font-display text-4xl font-extrabold tracking-tight text-navy">
-                  {tier.price}
-                </span>
-                <span className="text-sm font-medium text-slate-500">
-                  {tier.cadence}
-                </span>
+                <div className="mt-1 flex items-baseline gap-1.5">
+                  <span className="font-display text-4xl font-semibold tabular-nums tracking-tight text-ink">
+                    {tier.price}
+                  </span>
+                  <span className="text-sm font-medium text-slate-500">
+                    {tier.cadence}
+                  </span>
+                </div>
               </div>
 
-              <p className="mt-2 text-xs font-medium italic text-slate-500">
-                {tier.note}
-              </p>
+              <p className="mt-2 text-xs italic text-slate-600">{tier.note}</p>
 
               <p className="mt-4 text-sm leading-relaxed text-slate-600">
                 {tier.description}
               </p>
 
-              <ul className="mt-6 flex-1 space-y-3 border-t border-slate-100 pt-6">
+              <ul className="mt-6 flex-1 space-y-3 border-t border-hairline pt-6">
                 {tier.features.map((feature) => (
                   <li
                     key={feature}
@@ -145,7 +149,7 @@ export default function Pricing({ onOpenCalendly, onSelectService }) {
                   className={`inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 ${
                     tier.popular
                       ? 'bg-brand-red text-white shadow-sm hover:bg-brand-redDark'
-                      : 'border border-slate-300 bg-white text-navy hover:border-navy hover:bg-slate-50'
+                      : 'border border-ink/20 bg-white text-ink hover:border-ink hover:bg-paper'
                   }`}
                 >
                   <Calendar className="h-4 w-4" aria-hidden="true" />
@@ -156,34 +160,65 @@ export default function Pricing({ onOpenCalendly, onSelectService }) {
           ))}
         </div>
 
+        {/* Pricing-to-Estimator Bridge Bar */}
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-xl border border-hairline bg-paper px-6 py-4 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-3">
+            <Calculator
+              className="h-5 w-5 shrink-0 text-brand-red"
+              aria-hidden="true"
+            />
+            <p className="text-sm text-slate-700">
+              <strong className="font-semibold text-ink">
+                Want a tailored estimate (including ~15% All-in-One Bundle
+                savings)?
+              </strong>{' '}
+              Try our interactive 30-second Fee Estimator below.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onLaunchTool?.('estimator', 'bundle')}
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-red underline decoration-brand-red/40 underline-offset-4 hover:text-brand-redDark"
+          >
+            Open Fee Estimator
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
         {/* Dedicated Community Support Full-Width Banner */}
-        <div className="mt-10 rounded-2xl border-2 border-brand-emerald/40 bg-brand-emeraldLight p-6 shadow-subtle sm:p-8">
+        <div className="mt-8 rounded-xl border border-emerald-300/80 bg-brand-emeraldLight p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-emerald text-white shadow-sm">
-                <HeartHandshake className="h-6 w-6" aria-hidden="true" />
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-emerald text-white">
+                <HeartHandshake className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brand-emeraldDark ring-1 ring-emerald-200">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-emeraldDark">
                   Community Commitment
-                </div>
-                <h3 className="mt-2 font-display text-xl font-bold text-navy sm:text-2xl">
-                  $0 Profit Community Tax Filing — Students &amp; Seniors
+                </p>
+                <h3 className="mt-1 font-display text-2xl font-semibold text-ink">
+                  $0 Profit Community Tax Filing for Students &amp; Seniors
                 </h3>
                 <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base">
-                  We believe in making students&apos; lives easier—not harder—and
+                  We believe in making students&apos; lives easier and
                   supporting seniors on fixed incomes. We offer at-cost ($0
                   profit) personal tax filing for:
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-lg bg-white px-3.5 py-2 text-sm font-semibold text-navy shadow-sm ring-1 ring-emerald-200">
-                    <Check className="h-4 w-4 text-brand-emerald" aria-hidden="true" />
-                    Students with annual income under{' '}
+                  <span className="inline-flex items-center gap-2 rounded-lg border border-emerald-200 bg-white px-3.5 py-2 text-sm font-semibold text-ink">
+                    <Check
+                      className="h-4 w-4 text-brand-emerald"
+                      aria-hidden="true"
+                    />
+                    Students earning under{' '}
                     <strong className="text-brand-emeraldDark">$25,000</strong>
                   </span>
-                  <span className="inline-flex items-center gap-2 rounded-lg bg-white px-3.5 py-2 text-sm font-semibold text-navy shadow-sm ring-1 ring-emerald-200">
-                    <Check className="h-4 w-4 text-brand-emerald" aria-hidden="true" />
-                    Seniors with annual income under{' '}
+                  <span className="inline-flex items-center gap-2 rounded-lg border border-emerald-200 bg-white px-3.5 py-2 text-sm font-semibold text-ink">
+                    <Check
+                      className="h-4 w-4 text-brand-emerald"
+                      aria-hidden="true"
+                    />
+                    Seniors earning under{' '}
                     <strong className="text-brand-emeraldDark">$20,000</strong>
                   </span>
                 </div>
@@ -196,7 +231,7 @@ export default function Pricing({ onOpenCalendly, onSelectService }) {
                 onClick={() =>
                   onSelectService?.('Student / Senior Community Filing')
                 }
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-emerald px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-emeraldDark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald focus-visible:ring-offset-2 lg:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-emerald px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-emeraldDark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald focus-visible:ring-offset-2 lg:w-auto"
               >
                 Apply for Community Filing
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -230,7 +230,7 @@ export default function TaxChecklist() {
                       >
                         {doc.name}
                       </span>
-                      <span className="mt-0.5 inline-block text-[11px] font-medium text-slate-400">
+                      <span className="mt-0.5 inline-block text-[11px] font-medium text-slate-500">
                         {doc.category}
                       </span>
                     </div>
