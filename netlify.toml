@@ -13,6 +13,8 @@
 [[headers]]
   for = "/*"
   [headers.values]
+    # TEMPORARY PRE-LAUNCH: Remove X-Robots-Tag before public SEO launch
+    X-Robots-Tag = "noindex, nofollow"
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"

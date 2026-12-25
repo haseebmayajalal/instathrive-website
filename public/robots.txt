@@ -1,2 +1,3 @@
+# TEMPORARY PRE-LAUNCH: Change back to "Allow: /" before public SEO launch
 User-agent: *
-Allow: /
+Disallow: /
