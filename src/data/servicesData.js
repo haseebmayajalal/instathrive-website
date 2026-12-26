@@ -85,16 +85,16 @@ export const SERVICE_PILLARS = [
     priceSubtext:
       'Fixed monthly plan scaled to transaction volume (50–75+ transactions/mo); cloud software billed separately or at partner rates',
     overview:
-      "Your books shouldn't sit untouched until tax season—and you shouldn't lose Sunday nights categorizing receipts. We run a modern, paperless bookkeeping and Canadian payroll workflow on QuickBooks Online, Xero, and Dext so your numbers stay lender-ready and CRA-ready every month.",
+      "We don't just bookkeep—we partner. Your books shouldn't sit untouched until tax season, and you deserve more than raw data entry. Every month, we reconcile your accounts on QuickBooks Online, Xero, and Dext, handle HST and payroll, and provide value-added management review and actionable feedback to help grow your business. We grow when you thrive. Let us show you how.",
     included: [
       'Monthly bank, credit card, PayPal/Stripe & loan account reconciliations in QuickBooks Online (QBO) or Xero',
+      'Value-added monthly financial review with practical CFO-informed feedback on cash flow, margins & growth opportunities',
       'Paperless receipt & bill capture via Dext—snap a photo or forward invoices by email',
       'GST/HST tracking, return preparation & CRA filing (monthly, quarterly, or annual) with ITC verification',
       'Full-cycle Canadian payroll runs (bi-weekly, semi-monthly, or monthly) with direct deposit pay stubs',
       'Accurate CRA payroll source deduction remittances (CPP, CPP2, EI & federal/Ontario income tax)',
       'Records of Employment (ROEs), annual T4 & T4 Summary filings, plus Ontario WSIB/EHT tracking as needed',
-      'Monthly plain-English financial package: Profit & Loss, Balance Sheet & Cash Flow snapshot',
-      'Catch-up & cleanup bookkeeping for businesses months or years behind—rebuilding clean books fast',
+      'Monthly plain-English financial package (P&L, Balance Sheet & Cash Flow) plus catch-up/cleanup bookkeeping if behind',
     ],
     idealFor: [
       'Growing GTA Businesses',

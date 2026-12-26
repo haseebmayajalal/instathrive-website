@@ -6,8 +6,8 @@ export const SITE_CONFIG = {
   serviceAreaText:
     'Proudly serving individuals and small businesses in Brampton, Mississauga, Toronto, Vaughan, Oakville, Burlington, Markham, the Greater Toronto Area (GTA), and remotely across Ontario.',
   email: 'info@instathrive.ca',
-  phone: '(905) 555-0194',
-  phoneHref: 'tel:+19055550194',
+  phone: '(647) 898-9653',
+  phoneHref: 'tel:+16478989653',
   // Paste your Crisp Website ID here (from crisp.chat -> Settings -> Website Settings -> Setup) to activate live mobile chat:
   crispWebsiteId: '',
   links: {

@@ -57,12 +57,12 @@ const SERVICE_TIERS = [
     cadence: '/ month',
     note: 'Up to 50–75 transactions/mo · Software billed separately or at partner rates',
     description:
-      'Hands-off cloud bookkeeping, GST/HST filings, payroll processing, and clear monthly statements for growing companies.',
+      "We don't just bookkeep—we partner. Get reconciled books, GST/HST, and payroll paired with value-added monthly review and practical management feedback to help grow your business. We grow when you thrive. Let us show you how.",
     features: [
       'Monthly bank & credit card reconciliations (QBO / Xero)',
       'GST/HST tracking, preparation & CRA filing',
       'Canadian payroll runs, remittances, ROEs & T4s',
-      'Monthly P&L, balance sheet & year-round support',
+      'Value-added monthly review, margin insights & growth feedback',
     ],
     popular: true,
     ctaLabel: 'Book a Free Discovery Call',
