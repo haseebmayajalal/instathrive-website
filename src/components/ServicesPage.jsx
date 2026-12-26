@@ -130,15 +130,16 @@ export default function ServicesPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-red">
-              Transparent Canadian Accounting · Brampton, GTA &amp; Ontario
+              Transparent Canadian Accounting · Serving Clients Across Canada
             </p>
             <h1 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
               Everything we handle, clearly laid out before you commit.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
               Whether you are filing a straightforward family T1, running an
-              incorporated Ontario business, or moving off spreadsheets into the
-              cloud, here is what we do, what you receive, and what it costs.
+              incorporated Canadian business, or moving off spreadsheets into
+              the cloud, here is what we do, what you receive, and what it
+              costs.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-600">
@@ -390,7 +391,7 @@ export default function ServicesPage({
                 </div>
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-brand-emeraldDark">
-                    Brampton &amp; GTA Community Initiative
+                    Canadian Community Initiative
                   </p>
                   <h2 className="mt-1 font-display text-xl font-bold text-navy sm:text-2xl">
                     $0 Profit ($35 At-Cost) Community Tax Filing

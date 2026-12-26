@@ -49,14 +49,14 @@ export default function App() {
   // Keep document title & meta description synchronized across SPA routes
   useEffect(() => {
     let title =
-      'InstaThrive | File It, and Grow — Canadian Cloud Accounting in Brampton, ON';
+      'InstaThrive | File It, and Grow — Canadian Cloud Accounting & Tax';
     let description =
-      'InstaThrive is a 100% Canadian cloud accounting firm in Brampton, Ontario offering fixed-fee bookkeeping, small business corporate tax (T2), personal tax (T1), and free Canadian financial tools.';
+      'InstaThrive is a 100% Canadian cloud accounting firm offering fixed-fee bookkeeping, small business corporate tax (T2), personal tax (T1), and free Canadian financial tools across Canada.';
 
     if (currentPath === '/services') {
-      title = 'Services & Deliverables | InstaThrive Accounting & Tax (Brampton, ON)';
+      title = 'Services & Deliverables | InstaThrive Canadian Accounting & Tax';
       description =
-        'Full scope, fixed starting fees, and deliverables for Personal Tax (T1), Corporate Tax (T2), Monthly Cloud Bookkeeping, Payroll, and Switching Accountants in Ontario.';
+        'Full scope, fixed starting fees, and deliverables for Personal Tax (T1), Corporate Tax (T2), Monthly Cloud Bookkeeping, Payroll, and Switching Accountants across Canada.';
     } else if (currentPath === '/tools') {
       title = 'Free Canadian Tax & Financial Tools | InstaThrive';
       description =
@@ -64,7 +64,7 @@ export default function App() {
     } else if (currentPath === '/blog') {
       title = 'Insights & Canadian Tax Guides | InstaThrive';
       description =
-        'Plain-English Canadian tax, bookkeeping, HST, and small business guides for individuals and entrepreneurs across Brampton, the GTA, and Ontario.';
+        'Plain-English Canadian tax, bookkeeping, GST/HST, and small business guides for individuals and entrepreneurs across Canada.';
     } else if (currentPath.startsWith('/blog/')) {
       const slug = currentPath.slice('/blog/'.length);
       const post = BLOG_POSTS.find((p) => p.slug === slug);

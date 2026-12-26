@@ -20,7 +20,7 @@ const SERVICE_TIERS = [
       'Accurate personal returns for employees, families, self-employed professionals, investors, and rental property owners.',
     features: [
       'Passwordless 2-click digital document upload',
-      'Authorized CRA EFILE & full Ontario credit check',
+      'Authorized CRA EFILE & full federal/provincial credit check',
       'Self-employed, rental & capital gains schedules',
       'Year-round CRA notice guidance included',
     ],
@@ -40,7 +40,7 @@ const SERVICE_TIERS = [
       'Year-end financial statements, T2 corporate returns, CRA correspondence, and practical owner compensation planning.',
     features: [
       'Year-end financial statements & T2 corporate filing',
-      'Ontario corporate schedules & SBD optimization',
+      'Federal & provincial schedules & SBD optimization',
       'Salary vs. dividend compensation planning',
       'Direct CRA correspondence & instalment guidance',
     ],

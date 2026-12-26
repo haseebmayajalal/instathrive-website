@@ -10,11 +10,11 @@ export const SERVICE_PILLARS = [
     priceSubtext:
       'Standard T1 from $125 · Self-employed (T2125) / Rental (T776) from $295 · $0 profit ($35 flat at-cost) community filing for qualifying students (<$25K) & seniors (<$20K)',
     overview:
-      "Canadian personal taxes shouldn't feel like decoding a foreign language—or wondering if you left hundreds of dollars on the table. We prepare accurate, thoroughly reviewed T1 returns for individuals, families, freelancers, landlords, and investors across Brampton, the GTA, and Ontario.",
+      "Canadian personal taxes shouldn't feel like decoding a foreign language—or wondering if you left hundreds of dollars on the table. We prepare accurate, thoroughly reviewed T1 returns for individuals, families, freelancers, landlords, and investors across Canada.",
     included: [
       'Complete T1 General preparation and direct CRA EFILE submission for fast refunds',
       'Income slip reconciliation via CRA Auto-fill My Return (T4, T4A, T5, T3, T5008, RRSP/FHSA)',
-      'Optimization of federal & Ontario credits (CCB, Ontario Trillium Benefit, childcare, medical, tuition/T2202, moving, DTC, home office)',
+      'Optimization of federal & provincial credits (CCB, provincial benefits, childcare, medical, tuition/T2202, moving, DTC, home office)',
       'Self-employed & gig-economy statements (Form T2125) with vehicle, home-office & HST coordination',
       'Rental property income & expense schedules (Form T776) including co-ownership splits & CCA guidance',
       'Investment & capital gains reporting (Schedule 3) for stocks, ETFs, crypto & principal residence designations',
@@ -23,7 +23,7 @@ export const SERVICE_PILLARS = [
     ],
     idealFor: [
       'Salaried Employees',
-      'GTA Families',
+      'Canadian Families',
       'Self-Employed (T2125)',
       'Rental Owners (T776)',
       'Investors & Capital Gains',
@@ -48,11 +48,11 @@ export const SERVICE_PILLARS = [
     priceSubtext:
       'Year-end financial statements & T2 corporate filing (assumes clean, reconciled books; cleanup quoted transparently upfront)',
     overview:
-      "Running an incorporated business in Ontario comes with real tax advantages—provided your year-end is structured properly. We don't just plug numbers into a T2 after the year closes; we prepare clean financial statements, handle Ontario corporate compliance, and proactively plan how you pay yourself.",
+      "Running an incorporated business in Canada comes with real tax advantages—provided your year-end is structured properly. We don't just plug numbers into a T2 after the year closes; we prepare clean financial statements, handle federal and provincial corporate compliance, and proactively plan how you pay yourself.",
     included: [
       'Year-end financial statements (Balance Sheet & Income Statement) prepared for corporate tax filing',
-      'Federal T2 Corporate Income Tax Return & Ontario corporate tax schedules (Schedule 500 & Small Business Deduction)',
-      'Ontario Annual Return filing guidance & coordination via the Ontario Business Registry (OBR)',
+      'Federal T2 Corporate Income Tax Return & provincial corporate tax schedules (Small Business Deduction optimization)',
+      'Annual corporate registry return coordination & compliance reminders',
       'Salary vs. dividend compensation planning tailored to your personal cash flow, CPP goals & RRSP room',
       'Shareholder loan account review & reconciliation to prevent costly CRA Section 15(2) inclusions',
       'Annual T4 (payroll) & T5 (dividend) slip preparation and CRA summary filings for owners & family shareholders',
@@ -60,7 +60,7 @@ export const SERVICE_PILLARS = [
       'Ongoing CRA corporate correspondence via authorized Represent a Client access',
     ],
     idealFor: [
-      'Ontario Small Businesses',
+      'Canadian Small Businesses',
       'Incorporated Consultants & IT',
       'Trades & Home Services',
       'E-Commerce & Retail Corps',
@@ -97,7 +97,7 @@ export const SERVICE_PILLARS = [
       'Monthly plain-English financial package (P&L, Balance Sheet & Cash Flow) plus catch-up/cleanup bookkeeping if behind',
     ],
     idealFor: [
-      'Growing GTA Businesses',
+      'Growing Small Businesses',
       'Service & Trades Teams',
       'E-Commerce & Shopify',
       'Local Retail & Restaurants',
@@ -123,7 +123,7 @@ export const SERVICE_PILLARS = [
     priceSubtext:
       '$0 switching fee with an annual T2 or monthly plan · Cloud migrations, startup setups & CRA reviews quoted upfront',
     overview:
-      "Sometimes you don't just need a form filed—you need a responsive Canadian partner in your corner. Whether you're switching from an unresponsive accountant, moving off spreadsheets or desktop software, launching a new Ontario venture, or responding to a CRA letter, we step in calmly and handle it.",
+      "Sometimes you don't just need a form filed—you need a responsive Canadian partner in your corner. Whether you're switching from an unresponsive accountant, moving off spreadsheets or desktop software, launching a new Canadian venture, or responding to a CRA letter, we step in calmly and handle it.",
     included: [
       'Switch Accountants in 15 Minutes: sign one digital authorization—we contact your prior accountant and transfer prior T2s, trial balances & CRA access',
       'Cloud Accounting Migration from Excel, Wave, Sage, or QuickBooks Desktop into QBO or Xero with verified opening balances',
@@ -135,7 +135,7 @@ export const SERVICE_PILLARS = [
     idealFor: [
       'Switching Accountants',
       'Desktop & Spreadsheet Users',
-      'New Ontario Startups',
+      'New Canadian Startups',
       'CRA Review & Audit Letters',
       'Quarterly Strategy Check-Ins',
     ],

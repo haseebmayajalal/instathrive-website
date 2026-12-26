@@ -241,7 +241,7 @@ export const BLOG_POSTS = [
     id: 'first-time-tax-filers-guide-ontario',
     slug: 'first-time-tax-filers-guide-ontario',
     title:
-      "First-Time Tax Filer's Guide in Ontario (Students, Young Adults & Newcomers)",
+      "First-Time Tax Filer's Guide in Canada (Students, Young Adults & Newcomers)",
     category: 'Personal Tax',
     readTime: '5 min read',
     publishedLabel: 'First-Time Guide',
@@ -307,7 +307,7 @@ export const BLOG_POSTS = [
     id: 'new-ontario-business-bookkeeping-hst-guide',
     slug: 'new-ontario-business-bookkeeping-hst-guide',
     title:
-      'New Ontario Business Bookkeeping & HST Starter Guide (Your First 90 Days)',
+      'New Canadian Business Bookkeeping & GST/HST Starter Guide (Your First 90 Days)',
     category: 'Small Business',
     readTime: '5 min read',
     publishedLabel: 'Startup Guide',

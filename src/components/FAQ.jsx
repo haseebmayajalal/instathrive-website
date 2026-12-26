@@ -25,9 +25,9 @@ const FAQ_ITEMS = [
       'Switching takes about 15 minutes of your time. After a quick discovery call and your written authorization, we handle the professional courtesy request directly with your previous accountant to transfer prior-year returns, Notices of Assessment, and trial balances—with zero disruption.',
   },
   {
-    question: 'Do you work with clients remotely across Ontario and Canada?',
+    question: 'Do you work with clients remotely across Canada?',
     answer:
-      'Yes! While InstaThrive is based in Brampton and serves clients across Mississauga, Toronto, Vaughan, Oakville, Burlington, Markham, and the wider GTA, our paperless cloud workflows and video meetings allow us to serve individuals and small businesses seamlessly across Ontario and Canada.',
+      'Yes! InstaThrive is a 100% cloud-first Canadian accounting practice based in the Greater Toronto Area (Ontario). Through our encrypted portal, video or phone consultations, cloud bookkeeping, and CRA EFILE, we serve individuals and small businesses seamlessly from coast to coast across Canada.',
   },
   {
     question: 'What accounting software do you support?',

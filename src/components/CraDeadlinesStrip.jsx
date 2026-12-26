@@ -147,7 +147,7 @@ export default function CraDeadlinesStrip({
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                 Unsure about Sole Proprietorship vs. Incorporation, the $30,000
                 GST/HST registration rule, or what expenses you can write off
-                from Day 1? Start with our plain-English Ontario startup guide.
+                from Day 1? Start with our plain-English Canadian startup guide.
               </p>
             </div>
 

@@ -33,8 +33,7 @@ export default function Footer({ onOpenLegal, onOpenCalendly, onNavigate }) {
             </a>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
               100% Canadian cloud accounting, bookkeeping, and tax advisory
-              built for individuals and small businesses across the GTA and
-              Ontario.
+              built for individuals and small businesses across Canada.
             </p>
           </div>
 

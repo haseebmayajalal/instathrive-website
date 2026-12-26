@@ -2,9 +2,9 @@ export const SITE_CONFIG = {
   firmName: 'InstaThrive',
   slogan: 'File it, and grow',
   tagline: '100% Canadian cloud accounting built for individuals and small businesses.',
-  location: 'Brampton, ON',
+  location: 'Greater Toronto Area, ON',
   serviceAreaText:
-    'Proudly serving individuals and small businesses in Brampton, Mississauga, Toronto, Vaughan, Oakville, Burlington, Markham, the Greater Toronto Area (GTA), and remotely across Ontario.',
+    'Based in the Greater Toronto Area (Ontario) and proudly serving individuals and small businesses remotely across Canada.',
   email: 'info@instathrive.ca',
   phone: '(647) 898-9653',
   phoneHref: 'tel:+16478989653',

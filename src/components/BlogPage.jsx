@@ -127,7 +127,7 @@ export default function BlogPage({
                 {activePost.readTime}
               </span>
               <span className="text-xs font-medium text-slate-500">
-                · InstaThrive Insights (Brampton, ON)
+                · InstaThrive Insights (Canada)
               </span>
             </div>
 
@@ -306,7 +306,7 @@ export default function BlogPage({
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
               Practical articles for individuals, families, and small business
-              owners across Brampton, the GTA, and Ontario.
+              owners across Canada.
             </p>
           </div>
 

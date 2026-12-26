@@ -15,7 +15,7 @@ const CREDENTIAL_STATS = [
 
 const COMMITMENTS = [
   'Proven technical depth, management insight, and executive financial judgment',
-  '100% Canadian preparation in Brampton & Ontario, with zero offshore outsourcing',
+  '100% Canadian preparation across Canada, with zero offshore outsourcing',
   'Passwordless, bank-level encrypted portal and direct senior-level guidance',
 ];
 
@@ -35,7 +35,7 @@ export default function About() {
                   Executive Leadership
                 </span>
                 <span className="text-xs font-medium text-slate-600">
-                  {SITE_CONFIG.location}
+                  100% Canadian
                 </span>
               </div>
 
@@ -82,7 +82,7 @@ export default function About() {
                   The {SITE_CONFIG.firmName} Advisory Team
                 </p>
                 <p className="mt-0.5 text-xs text-slate-600">
-                  {SITE_CONFIG.location} · &ldquo;{SITE_CONFIG.slogan}&rdquo;
+                  Serving Clients Across Canada · &ldquo;{SITE_CONFIG.slogan}&rdquo;
                 </p>
               </div>
             </div>
@@ -100,11 +100,11 @@ export default function About() {
 
             <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-600">
               <p>
-                Based in Brampton, Ontario,{' '}
                 <strong className="font-semibold text-ink">
                   {SITE_CONFIG.firmName}
                 </strong>{' '}
-                is led by seasoned financial leadership with{' '}
+                is a 100% Canadian cloud practice led by seasoned financial
+                leadership with{' '}
                 <strong className="font-semibold text-ink">
                   10+ years at a Big 4 accounting firm
                 </strong>{' '}
@@ -118,8 +118,9 @@ export default function About() {
               <p>
                 We built this practice to bring that same proven experience,
                 technical expertise, and practical management insight directly
-                to everyday Canadians and growing Ontario businesses—without the
-                enterprise price tag, junior handoffs, or surprise hourly bills.
+                to everyday Canadians and growing businesses nationwide—without
+                the enterprise price tag, junior handoffs, or surprise hourly
+                bills.
               </p>
               <p>
                 Whether you are filing your very first personal return, running

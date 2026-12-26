@@ -33,7 +33,7 @@ export default function Hero({ onOpenCalendly, onLaunchTool }) {
           {/* Left Editorial Copy Column */}
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
-              Brampton, Ontario · Serving the GTA &amp; Across Ontario
+              100% Canadian Cloud Accounting · Serving Clients Across Canada
             </p>
 
             <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">

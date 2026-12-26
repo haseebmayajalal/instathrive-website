@@ -236,7 +236,7 @@ export default function Contact({ selectedService, onOpenCalendly }) {
                 <dd>
                   <p className="text-xs font-medium text-slate-500">Location</p>
                   <p className="font-semibold text-ink">
-                    {SITE_CONFIG.location} · GTA &amp; Remote Across Ontario
+                    {SITE_CONFIG.location} · Serving Clients Across Canada
                   </p>
                 </dd>
               </div>
